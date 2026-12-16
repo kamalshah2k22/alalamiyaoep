@@ -35,11 +35,11 @@ export async function Industries() {
           {items.map((it, i) => {
             const wide = i === 0 || i === 5;
             return (
-              <li key={it.key} data-reveal style={revealDelay(i)} className={cx("h-full", spans[i])}>
+              <li key={it.key} data-reveal suppressHydrationWarning style={revealDelay(i)} className={cx("h-full", spans[i])}>
                 <article
                   className={cx(
                     "group relative flex h-full overflow-hidden rounded-2xl border border-border bg-surface shadow-card transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/50",
-                    "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-primary has-[a:focus-visible]:outline-solid",
+                    "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary focus-within:outline-solid",
                     wide ? "flex-col sm:flex-row" : "flex-col",
                   )}
                 >

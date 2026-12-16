@@ -90,10 +90,6 @@ export function PageHero({
 
 function BandPattern() {
   return (
-    <svg aria-hidden="true" className="absolute inset-0 size-full text-band-text/[0.06]" preserveAspectRatio="xMidYMid slice" viewBox="0 0 800 400" fill="none" stroke="currentColor">
-      {Array.from({ length: 12 }).map((_, i) => (
-        <circle key={i} cx="760" cy="40" r={60 + i * 48} strokeWidth="1" />
-      ))}
-    </svg>
+    <span aria-hidden="true" className="pattern pattern-rings inset-0 text-band-text/[0.06]" />
   );
 }

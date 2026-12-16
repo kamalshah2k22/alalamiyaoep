@@ -47,31 +47,13 @@ export function ImageSlot({
 function Pattern({ variant }: { variant: "lines" | "grid" | "contour" }) {
   if (variant === "grid") {
     return (
-      <svg className="absolute inset-0 size-full text-primary/15" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 300">
-        <defs>
-          <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M24 0H0V24" fill="none" stroke="currentColor" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect width="400" height="300" fill="url(#g)" />
-        <path d="M0 230 L80 170 L140 190 L220 110 L300 140 L400 60" fill="none" stroke="var(--accent)" strokeOpacity=".55" strokeWidth="2" />
-      </svg>
+      <>
+        <span className="pattern pattern-grid inset-0 text-primary/15" />
+        <svg className="absolute inset-0 size-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 300">
+          <path d="M0 230 L80 170 L140 190 L220 110 L300 140 L400 60" fill="none" stroke="var(--accent)" strokeOpacity=".55" strokeWidth="2" />
+        </svg>
+      </>
     );
   }
-  if (variant === "contour") {
-    return (
-      <svg className="absolute inset-0 size-full text-primary/20" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 300" fill="none" stroke="currentColor">
-        {Array.from({ length: 9 }).map((_, i) => (
-          <ellipse key={i} cx="290" cy="210" rx={30 + i * 32} ry={18 + i * 22} strokeWidth="1" />
-        ))}
-      </svg>
-    );
-  }
-  return (
-    <svg className="absolute inset-0 size-full text-primary/20" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 300" fill="none" stroke="currentColor">
-      {Array.from({ length: 14 }).map((_, i) => (
-        <path key={i} d={`M-20 ${40 + i * 22} C 120 ${10 + i * 22}, 260 ${90 + i * 18}, 420 ${30 + i * 20}`} strokeWidth="1" />
-      ))}
-    </svg>
-  );
+  return <span className={cx("pattern inset-0", variant === "contour" ? "pattern-contour text-primary/20" : "pattern-lines text-primary/20")} />;
 }

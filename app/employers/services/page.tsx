@@ -53,10 +53,10 @@ export default async function ServicesPage() {
               const flip = i % 2 === 1;
               return (
                 <article key={s.slug} id={s.slug} aria-labelledby={`${s.slug}-title`} className="grid scroll-mt-28 items-start gap-8 lg:grid-cols-12 lg:gap-14">
-                  <div className={cx("lg:col-span-5", flip && "lg:order-2 lg:col-start-8")} data-reveal>
+                  <div className={cx("lg:col-span-5", flip && "lg:order-2 lg:col-start-8")} data-reveal suppressHydrationWarning>
                     <ImageSlot image={s.image} sizes="(min-width: 1024px) 460px, 100vw" className="aspect-[4/3] rounded-3xl" variant={i % 3 === 0 ? "contour" : i % 3 === 1 ? "grid" : "lines"} />
                   </div>
-                  <div className={cx("lg:col-span-7", flip && "lg:order-1 lg:col-start-1 lg:row-start-1")} data-reveal>
+                  <div className={cx("lg:col-span-7", flip && "lg:order-1 lg:col-start-1 lg:row-start-1")} data-reveal suppressHydrationWarning>
                     <div className="flex items-center gap-4">
                       <IconTile name={s.icon} />
                       <span className="font-display text-sm font-semibold text-accent-text">

@@ -11,6 +11,13 @@ import { ButtonLink } from "@/components/ui/button";
 import { PageHero } from "@/components/sections/page-hero";
 import { CtaBand } from "@/components/sections/cta-band";
 
+/**
+ * Every valid field is prerendered by generateStaticParams, and unknown slugs
+ * are answered with a 404 in proxy.ts before rendering. Only unknown slugs
+ * could block, so instant-navigation validation is not needed here.
+ */
+export const instant = false;
+
 export async function generateStaticParams() {
   const fields = await getFields();
   return fields.map((f) => ({ field: f.slug }));
@@ -59,7 +66,7 @@ export default async function FieldPage({ params }: PageProps<"/job-seekers/fiel
                 </h2>
                 <ul className="mt-6 grid gap-4 sm:grid-cols-2">
                   {field.roles.map((r) => (
-                    <li key={r.name} className="rounded-2xl border border-border bg-surface p-5" data-reveal>
+                    <li key={r.name} className="rounded-2xl border border-border bg-surface p-5" data-reveal suppressHydrationWarning>
                       <h3 className="font-display font-semibold">{r.name}</h3>
                       <p className="mt-1 text-[0.9375rem] text-muted">{r.detail}</p>
                     </li>

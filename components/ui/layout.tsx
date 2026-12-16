@@ -77,7 +77,7 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    <div className={cx("mb-10 md:mb-14", align === "center" && "mx-auto text-center", "max-w-[720px]", className)} data-reveal>
+    <div className={cx("mb-10 md:mb-14", align === "center" && "mx-auto text-center", "max-w-[720px]", className)} data-reveal suppressHydrationWarning>
       {eyebrow ? <Eyebrow onBand={onBand}>{eyebrow}</Eyebrow> : null}
       <Tag id={id} className={Tag === "h1" ? "text-h1" : "text-h2"}>
         {title}
@@ -103,7 +103,7 @@ export function Card({
       className={cx(
         "relative rounded-2xl border border-border bg-surface p-6 shadow-card md:p-7",
         interactive &&
-          "transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-primary has-[a:focus-visible]:outline-solid",
+          "transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary focus-within:outline-solid",
         className,
       )}
     >

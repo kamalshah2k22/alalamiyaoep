@@ -32,8 +32,8 @@ export default async function FieldsIndexPage() {
         <Container>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {fields.map((f, i) => (
-              <li key={f.slug} data-reveal style={revealDelay(i)}>
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-card transition-[border-color,transform] hover:-translate-y-0.5 hover:border-primary/50 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-primary has-[a:focus-visible]:outline-solid">
+              <li key={f.slug} data-reveal suppressHydrationWarning style={revealDelay(i)}>
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-card transition-[border-color,transform] hover:-translate-y-0.5 hover:border-primary/50 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary focus-within:outline-solid">
                   <ImageSlot image={f.image} sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw" className="aspect-[16/9]" variant={(["contour", "grid", "lines"] as const)[i % 3]} />
                   <div className="flex flex-1 flex-col p-6">
                     <IconTile name={f.icon} />

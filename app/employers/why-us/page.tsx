@@ -35,7 +35,7 @@ export default async function WhyUsPage() {
             <PhBlock status={detail.status} note={detail.note} className="lg:col-span-8">
               <div className="divide-y divide-border">
                 {detail.sections.map((s, i) => (
-                  <section key={s.id} aria-labelledby={`why-${s.id}`} className="grid gap-5 py-10 first:pt-0 last:pb-0 sm:grid-cols-[auto_1fr] sm:gap-8" data-reveal>
+                  <section key={s.id} aria-labelledby={`why-${s.id}`} className="grid gap-5 py-10 first:pt-0 last:pb-0 sm:grid-cols-[auto_1fr] sm:gap-8" data-reveal suppressHydrationWarning>
                     <div className="flex items-center gap-4 sm:flex-col sm:items-start">
                       <IconTile name={s.icon} size="lg" />
                       <span aria-hidden="true" className="font-display text-sm font-semibold text-accent-text">

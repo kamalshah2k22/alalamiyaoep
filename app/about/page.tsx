@@ -41,7 +41,7 @@ export default async function AboutPage() {
             <PhBlock status={about.story.status} note={about.story.note} className="lg:col-span-8">
               <div className="measure space-y-5 text-[1.0625rem]">
                 {about.story.value.map((p, i) => (
-                  <p key={i} className={i === 0 ? "text-lead font-medium text-fg" : "text-muted"} data-reveal>
+                  <p key={i} className={i === 0 ? "text-lead font-medium text-fg" : "text-muted"} data-reveal suppressHydrationWarning>
                     {p}
                   </p>
                 ))}
@@ -57,7 +57,7 @@ export default async function AboutPage() {
           <PhBlock status={about.values.status} note={about.values.note}>
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {about.values.items.map((v, i) => (
-                <li key={v.id} className="rounded-2xl border border-border bg-surface p-6" data-reveal style={revealDelay(i)}>
+                <li key={v.id} className="rounded-2xl border border-border bg-surface p-6" data-reveal suppressHydrationWarning style={revealDelay(i)}>
                   <IconTile name={v.icon} />
                   <h3 className="text-h3 mt-5">{v.title}</h3>
                   <p className="mt-2 text-[0.9375rem] text-muted">{v.text}</p>

@@ -37,6 +37,7 @@ export default async function ProcessPage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-12">
             <PhBlock status={process.status} note={process.note} className="lg:col-span-8">
+              <h2 className="sr-only">The steps</h2>
               <Stepper steps={process.steps} detailed youDoLabel={page.youDoLabel} />
             </PhBlock>
             <aside className="lg:col-span-4">

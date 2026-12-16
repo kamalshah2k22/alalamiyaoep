@@ -19,11 +19,11 @@ export function Stepper({
     <ol className="relative">
       <span
         aria-hidden="true"
-        data-reveal="line"
+        data-reveal="line" suppressHydrationWarning
         className="absolute start-[21px] top-3 bottom-3 w-0.5 rounded bg-gradient-to-b from-primary via-primary/60 to-accent/70"
       />
       {steps.map((step, i) => (
-        <li key={step.id} className={cx("relative flex gap-5 ps-0", i < steps.length - 1 && (detailed ? "pb-10" : "pb-7"))} data-reveal style={revealDelay(i, 90)}>
+        <li key={step.id} className={cx("relative flex gap-5 ps-0", i < steps.length - 1 && (detailed ? "pb-10" : "pb-7"))} data-reveal suppressHydrationWarning style={revealDelay(i, 90)}>
           <span className="relative z-10 inline-flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-surface text-primary">
             <Icon name={step.icon} className="size-5" />
           </span>
@@ -50,7 +50,7 @@ export function HorizontalSteps({ steps }: { steps: readonly Step[] }) {
   return (
     <ol className="grid gap-6 md:grid-cols-3 lg:grid-cols-5">
       {steps.map((step, i) => (
-        <li key={step.id} className="relative" data-reveal style={revealDelay(i, 90)}>
+        <li key={step.id} className="relative" data-reveal suppressHydrationWarning style={revealDelay(i, 90)}>
           <div className="flex items-center gap-3">
             <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-display font-bold text-on-primary">
               {i + 1}

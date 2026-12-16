@@ -32,10 +32,10 @@ export default async function DestinationsPage() {
       <Section size="compact">
         <Container>
           <div className="grid items-start gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7" data-reveal>
+            <div className="lg:col-span-7" data-reveal suppressHydrationWarning>
               <DestinationsMap destinations={destinations} />
             </div>
-            <aside className="rounded-2xl border border-border bg-surface-alt p-6 lg:col-span-5" data-reveal>
+            <aside className="rounded-2xl border border-border bg-surface-alt p-6 lg:col-span-5" data-reveal suppressHydrationWarning>
               <p className="flex gap-3 text-[0.9375rem] text-muted">
                 <Info className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
                 <span>{page.editorialNote}</span>
@@ -61,7 +61,7 @@ export default async function DestinationsPage() {
         <Container>
           <div className="grid gap-6">
             {destinations.map((d) => (
-              <article key={d.slug} id={d.slug} aria-labelledby={`${d.slug}-title`} className="scroll-mt-28 rounded-3xl border border-border bg-surface p-7 md:p-10" data-reveal>
+              <article key={d.slug} id={d.slug} aria-labelledby={`${d.slug}-title`} className="scroll-mt-28 rounded-3xl border border-border bg-surface p-7 md:p-10" data-reveal suppressHydrationWarning>
                 <div className="grid gap-8 lg:grid-cols-12">
                   <div className="lg:col-span-5">
                     <h2 id={`${d.slug}-title`} className="text-h2">

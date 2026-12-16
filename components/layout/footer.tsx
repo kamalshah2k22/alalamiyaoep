@@ -24,13 +24,13 @@ export async function Footer() {
       </h2>
       <Container className="pt-16 pb-10 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Logo name={site.name.value} onBand />
+          <div className="lg:col-span-4 xl:col-span-3">
+            <Logo onBand />
             <p className="mt-5 max-w-sm text-[0.9375rem] text-band-muted">{site.description}</p>
             <LicenceBlock variant="band" className="mt-6 max-w-sm" />
           </div>
 
-          <nav aria-label="Footer" className="grid gap-8 sm:grid-cols-3 lg:col-span-5">
+          <nav aria-label="Footer" className="grid gap-8 sm:grid-cols-3 lg:col-span-5 xl:col-span-6">
             {nav.footer.map((group) => (
               <div key={group.heading}>
                 <h3 className="font-display text-sm font-semibold tracking-[0.06em] text-band-text uppercase">{group.heading}</h3>

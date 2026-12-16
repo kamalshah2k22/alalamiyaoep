@@ -12,7 +12,7 @@ export async function Header() {
   return (
     <StickyHeader>
       <Container className="flex h-[72px] items-center justify-between gap-4 transition-[height] duration-300 group-data-[scrolled]/header:h-[60px]">
-        <Logo name={site.name.value} />
+        <Logo />
         <DesktopNav items={nav.main} />
         <div className="flex items-center gap-1.5">
           <ThemeToggle className="hidden lg:inline-flex" />

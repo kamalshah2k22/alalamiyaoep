@@ -45,7 +45,7 @@ export default async function EmployersPage() {
           <SectionHeader id="benefits-title" title={page.benefits.title} />
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {page.benefits.items.map((b, i) => (
-              <li key={b.title} data-reveal style={revealDelay(i)}>
+              <li key={b.title} data-reveal suppressHydrationWarning style={revealDelay(i)}>
                 <Card className="h-full">
                   <IconTile name={b.icon} />
                   <h3 className="text-h3 mt-5">{b.title}</h3>

@@ -57,7 +57,7 @@ export async function HomeFaq() {
           <div className="lg:col-span-4">
             <SectionHeader id="faq-title" eyebrow={page.faq.eyebrow} title={page.faq.title} />
           </div>
-          <div className="lg:col-span-8" data-reveal>
+          <div className="lg:col-span-8" data-reveal suppressHydrationWarning>
             <Accordion
               items={faqs.map((f) => ({
                 id: `faq-${f.id}`,

@@ -14,7 +14,7 @@ export async function ProcessOverview() {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <SectionHeader id="process-title" eyebrow={page.process.eyebrow} title={page.process.title} intro={process.intro} className="mb-6 md:mb-6" />
-              <p className="rounded-xl border border-border bg-surface-alt px-4 py-3 text-sm text-muted" data-reveal>
+              <p className="rounded-xl border border-border bg-surface-alt px-4 py-3 text-sm text-muted" data-reveal suppressHydrationWarning>
                 {process.caveat}
               </p>
               <ArrowLink href="/job-seekers/process" className="mt-4">

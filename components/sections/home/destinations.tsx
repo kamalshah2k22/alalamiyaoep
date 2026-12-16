@@ -20,7 +20,7 @@ export async function HomeDestinations() {
             />
             <ul className="grid grid-cols-2 gap-3">
               {destinations.map((d, i) => (
-                <li key={d.slug} data-reveal style={revealDelay(i)} className="rounded-xl border border-border bg-bg px-4 py-3">
+                <li key={d.slug} data-reveal suppressHydrationWarning style={revealDelay(i)} className="rounded-xl border border-border bg-bg px-4 py-3">
                   <span className="block font-display font-semibold">
                     {d.status === "placeholder" ? <Ph v={{ value: d.name, status: "placeholder", note: d.note }} /> : d.name}
                   </span>
@@ -32,7 +32,7 @@ export async function HomeDestinations() {
               {page.destinations.cta}
             </ArrowLink>
           </div>
-          <div className="lg:col-span-7" data-reveal>
+          <div className="lg:col-span-7" data-reveal suppressHydrationWarning>
             <DestinationsMap destinations={destinations} />
           </div>
         </div>

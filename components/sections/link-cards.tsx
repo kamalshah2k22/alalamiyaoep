@@ -14,7 +14,7 @@ export function LinkCards({
   return (
     <ul className={`grid gap-5 ${columns === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
       {cards.map((c, i) => (
-        <li key={c.href} data-reveal style={revealDelay(i)} className="h-full">
+        <li key={c.href} data-reveal suppressHydrationWarning style={revealDelay(i)} className="h-full">
           <Card interactive className="group flex h-full flex-col">
             <IconTile name={c.icon} />
             <h3 className="text-h3 mt-5">

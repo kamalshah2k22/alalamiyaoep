@@ -11,15 +11,16 @@ export function LogoMark({ className = "size-9" }: { className?: string }) {
   );
 }
 
-export function Logo({ name, onBand = false }: { name: string; onBand?: boolean }) {
+export function Logo({ onBand = false }: { onBand?: boolean }) {
   return (
-    <Link href="/" className="inline-flex min-h-11 items-center gap-3 rounded-lg" aria-label={`${name}, home`}>
+    <Link href="/" className="inline-flex min-h-11 items-center gap-3 rounded-lg">
       <LogoMark />
       <span className="flex flex-col leading-none">
-        <span className={`font-display text-[1.0625rem] font-bold tracking-tight ${onBand ? "text-band-text" : "text-fg"}`}>Al Alamiya</span>
+        <span className={`font-display text-[1.0625rem] font-bold tracking-tight ${onBand ? "text-band-text" : "text-fg"}`}>Al Alamiya</span>{" "}
         <span className={`mt-1 text-[0.6875rem] font-medium tracking-[0.06em] uppercase ${onBand ? "text-band-muted" : "text-muted"}`}>
           Overseas Employment Promoters
         </span>
+        <span className="sr-only">, home page</span>
       </span>
     </Link>
   );

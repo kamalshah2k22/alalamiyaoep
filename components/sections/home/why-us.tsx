@@ -16,7 +16,7 @@ export async function HomeWhyUs() {
         <PhBlock status={why.status} note={why.note} className="mt-10 md:mt-14">
           <ol className="grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {why.reasons.map((r, i) => (
-              <li key={r.id} className="flex flex-col bg-surface p-7" data-reveal style={revealDelay(i)}>
+              <li key={r.id} className="flex flex-col bg-surface p-7" data-reveal suppressHydrationWarning style={revealDelay(i)}>
                 <div className="flex items-center justify-between">
                   <IconTile name={r.icon} />
                   <span aria-hidden="true" className="font-display text-sm font-semibold text-accent-text">

@@ -14,7 +14,7 @@ export const destinations = [
     cities: ["Riyadh", "Jeddah", "Dammam"],
     map: { x: 14, y: 62 },
     overview:
-      "Saudi Arabia is the largest employer of overseas workers in the Gulf. Large construction, infrastructure and industrial programmes run across the country.",
+      "Saudi Arabia is the main Gulf destination for Pakistani workers. Construction, infrastructure and industrial projects run across the country.",
     sectors: ["Building and infrastructure construction", "Industrial and plant maintenance", "Transport and logistics", "Facilities and building services"],
     goodToKnow: [
       "Work visas are issued against an employer's approved demand.",

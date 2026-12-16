@@ -87,7 +87,7 @@ export default async function JobSeekersPage() {
             <PhBlock status={commitments.status} note={commitments.note} className="lg:col-span-7">
               <ul className="space-y-3">
                 {commitments.items.map((c) => (
-                  <li key={c} className="flex gap-3 rounded-2xl border border-border bg-surface p-5" data-reveal>
+                  <li key={c} className="flex gap-3 rounded-2xl border border-border bg-surface p-5" data-reveal suppressHydrationWarning>
                     <Check className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
                     <span>{c}</span>
                   </li>

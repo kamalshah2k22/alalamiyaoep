@@ -133,9 +133,6 @@
   h4 {
     text-wrap: balance;
   }
-  p {
-    text-wrap: pretty;
-  }
   :focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 3px;
@@ -243,4 +240,33 @@ details[open] .accordion-icon {
   .no-print {
     display: none !important;
   }
+}
+
+/* Decorative patterns. Static SVG files used as masks over currentColor, so
+   they follow the theme without adding markup to every page payload. */
+@utility pattern {
+  position: absolute;
+  pointer-events: none;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: cover;
+}
+@utility pattern-lines {
+  mask-image: url("/patterns/lines.svg");
+}
+@utility pattern-contour {
+  mask-image: url("/patterns/contour.svg");
+}
+@utility pattern-grid {
+  mask-image: url("/patterns/grid.svg");
+  mask-repeat: repeat;
+  mask-size: 24px 24px;
+}
+@utility pattern-band-waves {
+  mask-image: url("/patterns/band-waves.svg");
+  mask-position: right center;
+}
+@utility pattern-rings {
+  mask-image: url("/patterns/rings.svg");
 }

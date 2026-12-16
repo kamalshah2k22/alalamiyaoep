@@ -33,7 +33,7 @@ export default async function StaySafePage() {
         <Container>
           <PhBlock status={guide.status} note={guide.note}>
             <div className="grid gap-6 lg:grid-cols-2">
-              <section aria-labelledby="warning-title" className="rounded-3xl border border-danger/25 bg-danger-soft p-7 md:p-9" data-reveal>
+              <section aria-labelledby="warning-title" className="rounded-3xl border border-danger/25 bg-danger-soft p-7 md:p-9" data-reveal suppressHydrationWarning>
                 <h2 id="warning-title" className="text-h2 flex items-center gap-3">
                   <TriangleAlert className="size-7 shrink-0 text-danger" aria-hidden="true" />
                   {page.warningTitle}
@@ -47,7 +47,7 @@ export default async function StaySafePage() {
                   ))}
                 </ul>
               </section>
-              <section aria-labelledby="checks-title" className="rounded-3xl border border-border bg-surface p-7 md:p-9" data-reveal>
+              <section aria-labelledby="checks-title" className="rounded-3xl border border-border bg-surface p-7 md:p-9" data-reveal suppressHydrationWarning>
                 <h2 id="checks-title" className="text-h2 flex items-center gap-3">
                   <CircleCheck className="size-7 shrink-0 text-primary" aria-hidden="true" />
                   {page.checksTitle}

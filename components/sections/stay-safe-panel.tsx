@@ -9,7 +9,7 @@ export function StaySafePanel({ title, text, cta }: { title: string; text: strin
       <Container>
         <div
           className="flex flex-col gap-6 rounded-3xl border border-border border-s-4 border-s-accent bg-surface p-7 shadow-card md:flex-row md:items-center md:gap-10 md:p-10"
-          data-reveal
+          data-reveal suppressHydrationWarning
         >
           <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-surface-alt text-accent-text">
             <ShieldAlert className="size-7" aria-hidden="true" />
