@@ -16,7 +16,7 @@ export function Accordion({ items }: { items: { id: string; title: ReactNode; co
               <Plus className="size-4" aria-hidden="true" />
             </span>
           </summary>
-          <div className="measure pb-5 text-muted">{item.content}</div>
+          <div className="pb-5 text-muted measure">{item.content}</div>
         </details>
       ))}
     </div>

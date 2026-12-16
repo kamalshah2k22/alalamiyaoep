@@ -8,7 +8,11 @@ import { fields } from "@/content/fields";
  * - 404 for unknown field slugs. With Cache Components the page shell streams
  *   with a 200 before notFound() can run, so the check happens here instead.
  */
-const GONE = [/^\/how-investment-is-changing-sports\/?$/, /^\/category\/uncategorized\/?$/, /^\/(x|cache|r1)(-\d+)?\/?$/];
+const GONE = [
+  /^\/how-investment-is-changing-sports\/?$/,
+  /^\/category\/uncategorized\/?$/,
+  /^\/(x|cache|r1)(-\d+)?\/?$/,
+];
 const FIELD_SLUGS = new Set<string>(fields.map((f) => f.slug));
 const FIELD_PATH = /^\/job-seekers\/fields\/([^/]+)\/?$/;
 

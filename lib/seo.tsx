@@ -61,7 +61,12 @@ export function organizationJsonLd(site: SiteData, licence: Licence) {
       addressCountry: a.countryCode,
     },
     areaServed: ["Saudi Arabia", "United Arab Emirates", "Qatar", "Kuwait", "Pakistan"],
-    contactPoint: site.phones.map((p) => ({ "@type": "ContactPoint", telephone: p.tel, contactType: "customer service", areaServed: "PK" })),
+    contactPoint: site.phones.map((p) => ({
+      "@type": "ContactPoint",
+      telephone: p.tel,
+      contactType: "customer service",
+      areaServed: "PK",
+    })),
   };
   // Only publish verified facts in structured data.
   if (site.geo.status === "verified") {

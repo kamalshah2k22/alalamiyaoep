@@ -30,7 +30,10 @@ export function ImageSlot({
   }
   return (
     <div
-      className={cx("relative overflow-hidden bg-gradient-to-br from-primary-soft via-surface-alt to-surface-alt", className)}
+      className={cx(
+        "relative overflow-hidden bg-gradient-to-br from-primary-soft via-surface-alt to-surface-alt",
+        className,
+      )}
       aria-hidden="true"
       title={showPlaceholderMarkers ? `Image placeholder: ${image.brief}` : undefined}
     >
@@ -48,12 +51,25 @@ function Pattern({ variant }: { variant: "lines" | "grid" | "contour" }) {
   if (variant === "grid") {
     return (
       <>
-        <span className="pattern pattern-grid inset-0 text-primary/15" />
+        <span className="pattern inset-0 pattern-grid text-primary/15" />
         <svg className="absolute inset-0 size-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 300">
-          <path d="M0 230 L80 170 L140 190 L220 110 L300 140 L400 60" fill="none" stroke="var(--accent)" strokeOpacity=".55" strokeWidth="2" />
+          <path
+            d="M0 230 L80 170 L140 190 L220 110 L300 140 L400 60"
+            fill="none"
+            stroke="var(--accent)"
+            strokeOpacity=".55"
+            strokeWidth="2"
+          />
         </svg>
       </>
     );
   }
-  return <span className={cx("pattern inset-0", variant === "contour" ? "pattern-contour text-primary/20" : "pattern-lines text-primary/20")} />;
+  return (
+    <span
+      className={cx(
+        "pattern inset-0",
+        variant === "contour" ? "pattern-contour text-primary/20" : "pattern-lines text-primary/20",
+      )}
+    />
+  );
 }

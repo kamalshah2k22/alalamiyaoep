@@ -28,12 +28,19 @@ export async function POST(request: Request) {
     return json({ ok: true });
   }
 
-  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
+  const ip =
+    (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() ||
+    request.headers.get("x-real-ip") ||
+    "unknown";
   const limit = rateLimit(`contact:${ip}`);
   if (!limit.ok) {
-    return json({ error: "Too many messages from this connection. Please wait a few minutes, or call or WhatsApp us." }, 429, {
-      "Retry-After": String(limit.retryAfter),
-    });
+    return json(
+      { error: "Too many messages from this connection. Please wait a few minutes, or call or WhatsApp us." },
+      429,
+      {
+        "Retry-After": String(limit.retryAfter),
+      },
+    );
   }
 
   const parsed = contactSchema.safeParse(body);
@@ -51,7 +58,10 @@ export async function POST(request: Request) {
   if (containsIdNumber(freeText)) {
     const field = data.kind === "employer" && containsIdNumber(data.trades) ? "trades" : "message";
     return json(
-      { error: "Please check the highlighted fields.", errors: { [field]: "Please remove CNIC or passport numbers. We never ask for them online." } },
+      {
+        error: "Please check the highlighted fields.",
+        errors: { [field]: "Please remove CNIC or passport numbers. We never ask for them online." },
+      },
       422,
     );
   }

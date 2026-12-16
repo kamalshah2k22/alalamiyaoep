@@ -70,7 +70,9 @@ async function main() {
 
   if (strict) {
     console.error("\nSTRICT_PLACEHOLDERS is on: refusing to continue while placeholders remain.");
-    console.error("Verify each value in /content (replace ph(...) with ok(...)) or set STRICT_PLACEHOLDERS=false for non-production builds.");
+    console.error(
+      "Verify each value in /content (replace ph(...) with ok(...)) or set STRICT_PLACEHOLDERS=false for non-production builds.",
+    );
     process.exit(1);
   }
 }

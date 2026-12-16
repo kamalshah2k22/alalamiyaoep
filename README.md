@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Al Alamiya Overseas Employment Promoters: website
 
-## Getting Started
+The website for a licensed overseas employment promoter in Islamabad, serving two audiences: Gulf employers who need workers, and Pakistani job seekers looking for safe, legal work abroad.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 and zod. Hosted on Vercel.
+
+- Project status, decisions and test results: [`PROJECT_STATE.md`](PROJECT_STATE.md)
+- Content still needed from the owner: [`docs/content-needed.md`](docs/content-needed.md)
+- Images: [`docs/image-plan.md`](docs/image-plan.md)
+- Old URLs and redirects: [`docs/redirects.md`](docs/redirects.md)
+- Going live: [`docs/launch-checklist.md`](docs/launch-checklist.md)
+
+## Running it locally
+
+Requires Node.js 20.9 or later.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then edit values if needed
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without an email provider set, contact form submissions are printed in the terminal instead of emailed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All text, contact details and lists live in `content/`. You do not need to touch the page code to change wording.
 
-## Learn More
+| File                      | What it holds                                                            |
+| ------------------------- | ------------------------------------------------------------------------ |
+| `content/site.ts`         | Company name, address, phone numbers, WhatsApp, email, office hours, map |
+| `content/licence.ts`      | OEP licence details shown on every page                                  |
+| `content/pages.ts`        | Headings, intros and page descriptions for every page                    |
+| `content/services.ts`     | Employer services                                                        |
+| `content/fields.ts`       | Recruitment fields for job seekers (each has its own page)               |
+| `content/destinations.ts` | Gulf countries                                                           |
+| `content/process.ts`      | Recruitment steps (job seeker, employer and summary)                     |
+| `content/company.ts`      | About us, values, why choose us, commitments to job seekers              |
+| `content/faqs.ts`         | Frequently asked questions                                               |
+| `content/testimonials.ts` | Testimonials (empty; add only with written consent)                      |
+| `content/legal.ts`        | Privacy policy, terms, fees wording, fraud guidance                      |
+| `content/navigation.ts`   | Header and footer menus                                                  |
 
-To learn more about Next.js, take a look at the following resources:
+The site checks every content file when it builds. If something is missing or the wrong shape, the build stops and names the field.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Placeholders
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Values that are not yet confirmed are wrapped in `ph(...)` with a note on what is needed:
 
-## Deploy on Vercel
+```ts
+number: ph("[to be provided]", "OEP licence number from the certificate."),
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Once the real value is known, replace it and switch to `ok(...)`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```ts
+number: ok("EXAMPLE-0000"), // use the real number from the licence
+```
+
+Lists and sections use `status: "placeholder"`, which becomes `status: "verified"` once approved.
+
+- `npm run check:placeholders` lists everything still open.
+- In development and preview, placeholders show a dotted outline so reviewers can spot them.
+- Production builds on Vercel fail while any placeholder remains. Set `STRICT_PLACEHOLDERS=false` only for a deliberate exception.
+
+### Writing style
+
+British spelling and sentence case. No em dashes and no emoji. Never state guarantees of jobs or visas, never imply government affiliation, and do not publish figures (years, numbers placed, salaries, fees, success rates) unless they can be evidenced.
+
+## Scripts
+
+| Command                   | What it does                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| `npm run dev`             | Development server                                                              |
+| `npm run build`           | Production build (runs the placeholder check first)                             |
+| `npm start`               | Serve the production build                                                      |
+| `npm run check`           | Typecheck, lint, colour contrast, spelling and placeholders                     |
+| `npm run format`          | Format all files with Prettier                                                  |
+| `npm run check:redirects` | Test old URLs against a running server (`BASE_URL=https://...` for a live site) |
+
+## Project layout
+
+```
+app/            Routes (one folder per page), API route, sitemap, robots, Open Graph images
+components/     ui/ (building blocks), layout/ (header, footer, menus), sections/ (page sections)
+content/        All site content (see above)
+lib/            Data access, environment, email, SEO helpers, redirects, form validation
+scripts/        Quality checks
+proxy.ts        410 responses for removed URLs and real 404s for unknown fields
+docs/           Owner and launch documentation
+```

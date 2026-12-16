@@ -10,13 +10,15 @@ export const whyUs = {
       id: "compliance",
       title: "Compliance first",
       icon: "shield-check",
-      summary: "We work within Pakistan's overseas employment rules. Every worker travels with permission from the Protector of Emigrants.",
+      summary:
+        "We work within Pakistan's overseas employment rules. Every worker travels with permission from the Protector of Emigrants.",
     },
     {
       id: "documentation",
       title: "Documentation support",
       icon: "file-check",
-      summary: "We help prepare and check agreements, medical reports and visa papers, so files are complete before they are submitted.",
+      summary:
+        "We help prepare and check agreements, medical reports and visa papers, so files are complete before they are submitted.",
     },
     {
       id: "screening",
@@ -105,10 +107,30 @@ export const about = {
     status: "placeholder",
     note: "Owner to approve values.",
     items: [
-      { id: "honesty", title: "Honesty", icon: "eye", text: "We explain what we can and cannot do, and we put it in writing." },
-      { id: "compliance", title: "Compliance", icon: "scale", text: "We follow the rules for overseas employment, every time." },
-      { id: "respect", title: "Respect", icon: "heart", text: "Every worker is treated with dignity, whatever the role." },
-      { id: "reliability", title: "Reliability", icon: "target", text: "We do what we say, and we tell you early if something changes." },
+      {
+        id: "honesty",
+        title: "Honesty",
+        icon: "eye",
+        text: "We explain what we can and cannot do, and we put it in writing.",
+      },
+      {
+        id: "compliance",
+        title: "Compliance",
+        icon: "scale",
+        text: "We follow the rules for overseas employment, every time.",
+      },
+      {
+        id: "respect",
+        title: "Respect",
+        icon: "heart",
+        text: "Every worker is treated with dignity, whatever the role.",
+      },
+      {
+        id: "reliability",
+        title: "Reliability",
+        icon: "target",
+        text: "We do what we say, and we tell you early if something changes.",
+      },
     ],
   } as const,
   compliance:

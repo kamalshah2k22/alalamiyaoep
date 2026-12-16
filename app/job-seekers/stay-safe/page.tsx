@@ -14,7 +14,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function StaySafePage() {
-  const [page, guide, fees, seekers] = await Promise.all([getPageContent("staySafe"), getFraudGuidance(), getFees(), getPageContent("jobSeekers")]);
+  const [page, guide, fees, seekers] = await Promise.all([
+    getPageContent("staySafe"),
+    getFraudGuidance(),
+    getFees(),
+    getPageContent("jobSeekers"),
+  ]);
   return (
     <>
       <PageHero
@@ -33,8 +38,13 @@ export default async function StaySafePage() {
         <Container>
           <PhBlock status={guide.status} note={guide.note}>
             <div className="grid gap-6 lg:grid-cols-2">
-              <section aria-labelledby="warning-title" className="rounded-3xl border border-danger/25 bg-danger-soft p-7 md:p-9" data-reveal suppressHydrationWarning>
-                <h2 id="warning-title" className="text-h2 flex items-center gap-3">
+              <section
+                aria-labelledby="warning-title"
+                className="rounded-3xl border border-danger/25 bg-danger-soft p-7 md:p-9"
+                data-reveal
+                suppressHydrationWarning
+              >
+                <h2 id="warning-title" className="flex items-center gap-3 text-h2">
                   <TriangleAlert className="size-7 shrink-0 text-danger" aria-hidden="true" />
                   {page.warningTitle}
                 </h2>
@@ -47,15 +57,22 @@ export default async function StaySafePage() {
                   ))}
                 </ul>
               </section>
-              <section aria-labelledby="checks-title" className="rounded-3xl border border-border bg-surface p-7 md:p-9" data-reveal suppressHydrationWarning>
-                <h2 id="checks-title" className="text-h2 flex items-center gap-3">
+              <section
+                aria-labelledby="checks-title"
+                className="rounded-3xl border border-border bg-surface p-7 md:p-9"
+                data-reveal
+                suppressHydrationWarning
+              >
+                <h2 id="checks-title" className="flex items-center gap-3 text-h2">
                   <CircleCheck className="size-7 shrink-0 text-primary" aria-hidden="true" />
                   {page.checksTitle}
                 </h2>
                 <ol className="mt-6 space-y-3">
                   {guide.checks.map((c, i) => (
                     <li key={c} className="flex gap-3">
-                      <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-semibold text-primary">{i + 1}</span>
+                      <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-semibold text-primary">
+                        {i + 1}
+                      </span>
                       <span className="pt-0.5">{c}</span>
                     </li>
                   ))}
@@ -73,26 +90,29 @@ export default async function StaySafePage() {
               <h2 id="licence-title" className="text-h2">
                 {page.licenceTitle}
               </h2>
-              <p className="measure mt-3 text-muted">{page.licenceText}</p>
+              <p className="mt-3 text-muted measure">{page.licenceText}</p>
               <LicenceBlock className="mt-6" />
             </section>
             <div className="space-y-6 lg:col-span-7">
               <section aria-labelledby="fees-title" className="rounded-3xl border border-border bg-surface p-7 md:p-9">
-                <h2 id="fees-title" className="text-h2 flex flex-wrap items-center gap-3">
+                <h2 id="fees-title" className="flex flex-wrap items-center gap-3 text-h2">
                   <Receipt className="size-7 shrink-0 text-accent-text" aria-hidden="true" />
                   {fees.heading}
                   <LegalReviewTag />
                 </h2>
-                <p className="measure mt-4">
+                <p className="mt-4 measure">
                   <Ph v={fees.body} />
                 </p>
               </section>
-              <section aria-labelledby="report-title" className="rounded-3xl border border-border bg-surface p-7 md:p-9">
-                <h2 id="report-title" className="text-h2 flex items-center gap-3">
+              <section
+                aria-labelledby="report-title"
+                className="rounded-3xl border border-border bg-surface p-7 md:p-9"
+              >
+                <h2 id="report-title" className="flex items-center gap-3 text-h2">
                   <Megaphone className="size-7 shrink-0 text-primary" aria-hidden="true" />
                   {page.reportTitle}
                 </h2>
-                <p className="measure mt-4">
+                <p className="mt-4 measure">
                   <Ph v={guide.report} />
                 </p>
               </section>

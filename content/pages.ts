@@ -89,18 +89,49 @@ export const pages = {
     benefits: {
       title: "What you get",
       items: [
-        { icon: "headset", title: "One point of contact", text: "A named person handles your requirement from start to finish." },
-        { icon: "user-check", title: "Matched candidates", text: "Shortlists built against your trade, experience and skill level." },
-        { icon: "clipboard-check", title: "Tested skills", text: "Practical trade tests and interviews before you select." },
-        { icon: "file-check", title: "Paperwork handled", text: "Agreements, medicals, permission and travel coordinated in Pakistan." },
+        {
+          icon: "headset",
+          title: "One point of contact",
+          text: "A named person handles your requirement from start to finish.",
+        },
+        {
+          icon: "user-check",
+          title: "Matched candidates",
+          text: "Shortlists built against your trade, experience and skill level.",
+        },
+        {
+          icon: "clipboard-check",
+          title: "Tested skills",
+          text: "Practical trade tests and interviews before you select.",
+        },
+        {
+          icon: "file-check",
+          title: "Paperwork handled",
+          text: "Agreements, medicals, permission and travel coordinated in Pakistan.",
+        },
       ],
     },
     flow: { eyebrow: "Engagement", title: "How we work with you" },
     explore: { title: "Explore employer services" },
     cards: [
-      { href: "/employers/services", title: "Services", text: "The six service areas and the roles in each.", icon: "briefcase" },
-      { href: "/employers/destinations", title: "Destinations", text: "The Gulf countries we recruit for.", icon: "compass" },
-      { href: "/employers/why-us", title: "Why Al Alamiya", text: "How we handle compliance, screening and contact.", icon: "shield-check" },
+      {
+        href: "/employers/services",
+        title: "Services",
+        text: "The six service areas and the roles in each.",
+        icon: "briefcase",
+      },
+      {
+        href: "/employers/destinations",
+        title: "Destinations",
+        text: "The Gulf countries we recruit for.",
+        icon: "compass",
+      },
+      {
+        href: "/employers/why-us",
+        title: "Why Al Alamiya",
+        text: "How we handle compliance, screening and contact.",
+        icon: "shield-check",
+      },
     ],
     cta: {
       title: "Have a requirement ready?",
@@ -121,13 +152,17 @@ export const pages = {
     },
     rolesLabel: "Typical roles",
     supportLabel: "How we support it",
-    cta: { title: "Need a mix of trades?", text: "Most requirements cover several trades. Send the full list and we will plan sourcing for all of them." },
+    cta: {
+      title: "Need a mix of trades?",
+      text: "Most requirements cover several trades. Send the full list and we will plan sourcing for all of them.",
+    },
   },
 
   destinations: {
     meta: {
       title: "Destinations",
-      description: "We recruit Pakistani workers for employers in Saudi Arabia, the UAE, Qatar and Kuwait. General information on each market for employers.",
+      description:
+        "We recruit Pakistani workers for employers in Saudi Arabia, the UAE, Qatar and Kuwait. General information on each market for employers.",
     },
     hero: {
       eyebrow: "Destinations",
@@ -140,7 +175,10 @@ export const pages = {
     citiesLabel: "Main cities",
     goodToKnowLabel: "Good to know",
     clientsNote: "Client names and logos will be shown here only with each client's written permission.",
-    cta: { title: "Recruiting for one of these countries?", text: "Tell us where the work is and we will explain the process for that country." },
+    cta: {
+      title: "Recruiting for one of these countries?",
+      text: "Tell us where the work is and we will explain the process for that country.",
+    },
   },
 
   whyUs: {
@@ -175,9 +213,24 @@ export const pages = {
     },
     start: { title: "Where to start" },
     cards: [
-      { href: "/job-seekers/process", title: "Recruitment process", text: "Each step from registering your interest to travel.", icon: "compass" },
-      { href: "/job-seekers/fields", title: "Recruitment fields", text: "The trades employers ask us for, and how to prepare.", icon: "hard-hat" },
-      { href: "/job-seekers/stay-safe", title: "Stay safe", text: "Warning signs of fraud and how to check our licence.", icon: "shield" },
+      {
+        href: "/job-seekers/process",
+        title: "Recruitment process",
+        text: "Each step from registering your interest to travel.",
+        icon: "compass",
+      },
+      {
+        href: "/job-seekers/fields",
+        title: "Recruitment fields",
+        text: "The trades employers ask us for, and how to prepare.",
+        icon: "hard-hat",
+      },
+      {
+        href: "/job-seekers/stay-safe",
+        title: "Stay safe",
+        text: "Warning signs of fraud and how to check our licence.",
+        icon: "shield",
+      },
     ],
     commitments: { title: "Our commitments to you" },
     register: {
@@ -219,7 +272,8 @@ export const pages = {
     requirementsLabel: "Common requirements",
     requirementsNote: "Requirements vary by employer. We confirm them for each requirement.",
     prepareLabel: "What to prepare",
-    payNote: "Pay, hours and benefits are set by each employer and written in your employment agreement. We explain them before you sign.",
+    payNote:
+      "Pay, hours and benefits are set by each employer and written in your employment agreement. We explain them before you sign.",
     otherFields: "Other fields",
   },
 
@@ -236,7 +290,8 @@ export const pages = {
     warningTitle: "Warning signs",
     checksTitle: "Simple checks before you pay or sign",
     licenceTitle: "Verify our licence",
-    licenceText: "Compare the licence number below with the official record before you deal with us. A genuine agency will always show its licence.",
+    licenceText:
+      "Compare the licence number below with the official record before you deal with us. A genuine agency will always show its licence.",
     reportTitle: "How to report fraud",
   },
 
@@ -276,6 +331,7 @@ export const pages = {
       lead: "Employers, send your requirement. Job seekers, register your interest. Or call or WhatsApp us directly.",
     },
     tabs: { employer: "Request manpower", seeker: "Register interest" },
-    privacyNote: "Please do not include CNIC or passport numbers. We will ask for documents in person if they are needed.",
+    privacyNote:
+      "Please do not include CNIC or passport numbers. We will ask for documents in person if they are needed.",
   },
 } as const;

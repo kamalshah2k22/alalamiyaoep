@@ -16,7 +16,8 @@ export const jobSeekerProcess = {
       title: "Register your interest",
       icon: "user-check",
       summary: "Tell us your trade, your experience and the country you prefer.",
-      detail: "Use the form on our contact page, call us or send a WhatsApp message. We keep your details on file and contact you when a suitable requirement opens.",
+      detail:
+        "Use the form on our contact page, call us or send a WhatsApp message. We keep your details on file and contact you when a suitable requirement opens.",
       youDo: "Share basic details only. Do not send passport or CNIC copies through the website.",
     },
     {
@@ -24,7 +25,8 @@ export const jobSeekerProcess = {
       title: "Screening and trade test",
       icon: "clipboard-check",
       summary: "We check your experience and arrange a test or interview for your trade.",
-      detail: "Tests are practical where possible. They show the employer what you can do, not only what is written on paper.",
+      detail:
+        "Tests are practical where possible. They show the employer what you can do, not only what is written on paper.",
       youDo: "Bring your certificates and be ready to show your skills.",
     },
     {
@@ -32,7 +34,8 @@ export const jobSeekerProcess = {
       title: "Employer selection",
       icon: "handshake",
       summary: "The employer reviews candidates and decides who to hire.",
-      detail: "Selection is always the employer's decision. If you are selected, we explain the offer and the employment agreement to you.",
+      detail:
+        "Selection is always the employer's decision. If you are selected, we explain the offer and the employment agreement to you.",
       youDo: "Read the offer carefully and ask about anything you do not understand.",
     },
     {
@@ -48,7 +51,8 @@ export const jobSeekerProcess = {
       title: "Permission and visa processing",
       icon: "file-check",
       summary: "Your agreement is registered and permission is obtained through the Protector of Emigrants.",
-      detail: "Your visa is then processed for the destination country. This step depends on government offices, so timing can vary.",
+      detail:
+        "Your visa is then processed for the destination country. This step depends on government offices, so timing can vary.",
       youDo: "Respond quickly when we ask for a document or signature.",
     },
     {
@@ -117,11 +121,41 @@ export const overviewProcess = {
   intro: "Every placement follows the same order. The details depend on the employer and the destination country.",
   caveat: "Indicative steps. Timing and requirements vary by employer and government permission.",
   steps: [
-    { id: "demand", title: "Employer demand", icon: "briefcase", summary: "An employer sends a requirement with trades and headcount." },
-    { id: "sourcing", title: "Sourcing", icon: "search", summary: "We find candidates who match the trade and experience asked for." },
-    { id: "testing", title: "Testing and interview", icon: "clipboard-check", summary: "Candidates are trade tested and interviewed by the employer." },
-    { id: "selection", title: "Selection and agreement", icon: "handshake", summary: "The employer selects candidates and agreements are explained." },
-    { id: "permission", title: "Medical, permission and visa", icon: "file-check", summary: "Medicals, Protector of Emigrants permission and visas are completed." },
-    { id: "travel", title: "Briefing and travel", icon: "plane", summary: "Workers are briefed before departure and travel to the employer." },
+    {
+      id: "demand",
+      title: "Employer demand",
+      icon: "briefcase",
+      summary: "An employer sends a requirement with trades and headcount.",
+    },
+    {
+      id: "sourcing",
+      title: "Sourcing",
+      icon: "search",
+      summary: "We find candidates who match the trade and experience asked for.",
+    },
+    {
+      id: "testing",
+      title: "Testing and interview",
+      icon: "clipboard-check",
+      summary: "Candidates are trade tested and interviewed by the employer.",
+    },
+    {
+      id: "selection",
+      title: "Selection and agreement",
+      icon: "handshake",
+      summary: "The employer selects candidates and agreements are explained.",
+    },
+    {
+      id: "permission",
+      title: "Medical, permission and visa",
+      icon: "file-check",
+      summary: "Medicals, Protector of Emigrants permission and visas are completed.",
+    },
+    {
+      id: "travel",
+      title: "Briefing and travel",
+      icon: "plane",
+      summary: "Workers are briefed before departure and travel to the employer.",
+    },
   ],
 } as const;

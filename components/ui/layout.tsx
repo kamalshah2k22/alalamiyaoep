@@ -3,7 +3,15 @@ import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 export { cx };
 
-export function Container({ children, className, narrow = false }: { children: ReactNode; className?: string; narrow?: boolean }) {
+export function Container({
+  children,
+  className,
+  narrow = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  narrow?: boolean;
+}) {
   return (
     <div className={cx("mx-auto w-full px-5 sm:px-6 lg:px-8", narrow ? "max-w-[880px]" : "max-w-[1200px]", className)}>
       {children}
@@ -77,12 +85,16 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    <div className={cx("mb-10 md:mb-14", align === "center" && "mx-auto text-center", "max-w-[720px]", className)} data-reveal suppressHydrationWarning>
+    <div
+      className={cx("mb-10 md:mb-14", align === "center" && "mx-auto text-center", "max-w-[720px]", className)}
+      data-reveal
+      suppressHydrationWarning
+    >
       {eyebrow ? <Eyebrow onBand={onBand}>{eyebrow}</Eyebrow> : null}
       <Tag id={id} className={Tag === "h1" ? "text-h1" : "text-h2"}>
         {title}
       </Tag>
-      {intro ? <div className={cx("text-lead mt-4", onBand ? "text-band-muted" : "text-muted")}>{intro}</div> : null}
+      {intro ? <div className={cx("mt-4 text-lead", onBand ? "text-band-muted" : "text-muted")}>{intro}</div> : null}
     </div>
   );
 }
@@ -103,7 +115,7 @@ export function Card({
       className={cx(
         "relative rounded-2xl border border-border bg-surface p-6 shadow-card md:p-7",
         interactive &&
-          "transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary focus-within:outline-solid",
+          "transition-[border-color,transform,box-shadow] duration-200 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary focus-within:outline-solid hover:-translate-y-0.5 hover:border-primary/50",
         className,
       )}
     >
@@ -112,7 +124,15 @@ export function Card({
   );
 }
 
-export function Badge({ children, tone = "neutral", className }: { children: ReactNode; tone?: "neutral" | "primary" | "gold" | "danger"; className?: string }) {
+export function Badge({
+  children,
+  tone = "neutral",
+  className,
+}: {
+  children: ReactNode;
+  tone?: "neutral" | "primary" | "gold" | "danger";
+  className?: string;
+}) {
   const tones = {
     neutral: "border-border bg-surface text-muted",
     primary: "border-primary/25 bg-primary-soft text-primary",
@@ -120,7 +140,13 @@ export function Badge({ children, tone = "neutral", className }: { children: Rea
     danger: "border-danger/30 bg-danger-soft text-danger",
   } as const;
   return (
-    <span className={cx("inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[0.8125rem] font-medium", tones[tone], className)}>
+    <span
+      className={cx(
+        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[0.8125rem] font-medium",
+        tones[tone],
+        className,
+      )}
+    >
       {children}
     </span>
   );

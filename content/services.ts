@@ -40,7 +40,13 @@ export const services = [
     summary: "Experienced operators for earthmoving, lifting and site plant.",
     description:
       "We find operators with verifiable experience on the machines you run, from excavators and graders to mobile cranes.",
-    roles: ["Excavator operators", "Bulldozer operators", "Grader operators", "Mobile crane operators", "Heavy-duty drivers"],
+    roles: [
+      "Excavator operators",
+      "Bulldozer operators",
+      "Grader operators",
+      "Mobile crane operators",
+      "Heavy-duty drivers",
+    ],
     support: [
       "Screening by machine type and years of operation",
       "Practical operating tests where facilities allow",
@@ -106,7 +112,12 @@ export const services = [
     summary: "Coordination of permission, medicals, visas and travel from Pakistan.",
     description:
       "Once you select candidates, we coordinate the Pakistani side of the process so that each worker's file is complete and correct.",
-    roles: ["Employment agreement registration", "Protector of Emigrants process", "Medical coordination", "Visa and travel arrangements"],
+    roles: [
+      "Employment agreement registration",
+      "Protector of Emigrants process",
+      "Medical coordination",
+      "Visa and travel arrangements",
+    ],
     support: [
       "Liaison with the Protector of Emigrants for permission",
       "Collection and checking of required documents",
@@ -127,7 +138,12 @@ export const services = [
     summary: "Help defining roles, selection criteria and recruitment plans.",
     description:
       "For new projects or new markets, we help you turn a manpower plan into clear role specifications and a realistic recruitment schedule.",
-    roles: ["Role and trade specifications", "Selection criteria and test design", "Recruitment scheduling", "Interview coordination"],
+    roles: [
+      "Role and trade specifications",
+      "Selection criteria and test design",
+      "Recruitment scheduling",
+      "Interview coordination",
+    ],
     support: [
       "Advice on trade titles and skill levels used in Pakistan",
       "Shortlisting and interview panels arranged for your team",

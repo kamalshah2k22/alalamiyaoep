@@ -14,7 +14,12 @@ import { CtaBand } from "@/components/sections/cta-band";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { meta } = await getPageContent("home");
-  return pageMetadata({ title: `Al Alamiya OEP | ${meta.title}`, description: meta.description, path: "/", absoluteTitle: true });
+  return pageMetadata({
+    title: `Al Alamiya OEP | ${meta.title}`,
+    description: meta.description,
+    path: "/",
+    absoluteTitle: true,
+  });
 }
 
 export default async function HomePage() {

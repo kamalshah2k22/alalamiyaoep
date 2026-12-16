@@ -16,7 +16,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const [page, about, site, home] = await Promise.all([getPageContent("about"), getAbout(), getSite(), getPageContent("home")]);
+  const [page, about, site, home] = await Promise.all([
+    getPageContent("about"),
+    getAbout(),
+    getSite(),
+    getPageContent("home"),
+  ]);
   const person = site.contactPerson;
   return (
     <>
@@ -36,12 +41,22 @@ export default async function AboutPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
-              <SectionHeader id="story-title" eyebrow={page.storyTitle} title={page.storyHeading} className="mb-0 md:mb-0" />
+              <SectionHeader
+                id="story-title"
+                eyebrow={page.storyTitle}
+                title={page.storyHeading}
+                className="mb-0 md:mb-0"
+              />
             </div>
             <PhBlock status={about.story.status} note={about.story.note} className="lg:col-span-8">
-              <div className="measure space-y-5 text-[1.0625rem]">
+              <div className="space-y-5 text-[1.0625rem] measure">
                 {about.story.value.map((p, i) => (
-                  <p key={i} className={i === 0 ? "text-lead font-medium text-fg" : "text-muted"} data-reveal suppressHydrationWarning>
+                  <p
+                    key={i}
+                    className={i === 0 ? "text-lead font-medium text-fg" : "text-muted"}
+                    data-reveal
+                    suppressHydrationWarning
+                  >
                     {p}
                   </p>
                 ))}
@@ -57,9 +72,15 @@ export default async function AboutPage() {
           <PhBlock status={about.values.status} note={about.values.note}>
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {about.values.items.map((v, i) => (
-                <li key={v.id} className="rounded-2xl border border-border bg-surface p-6" data-reveal suppressHydrationWarning style={revealDelay(i)}>
+                <li
+                  key={v.id}
+                  className="rounded-2xl border border-border bg-surface p-6"
+                  data-reveal
+                  suppressHydrationWarning
+                  style={revealDelay(i)}
+                >
                   <IconTile name={v.icon} />
-                  <h3 className="text-h3 mt-5">{v.title}</h3>
+                  <h3 className="mt-5 text-h3">{v.title}</h3>
                   <p className="mt-2 text-[0.9375rem] text-muted">{v.text}</p>
                 </li>
               ))}
@@ -90,15 +111,18 @@ export default async function AboutPage() {
                     <p className="text-muted">
                       <Ph v={person.title} />
                     </p>
-                    <a href={`tel:${site.phones[0].tel}`} className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline">
+                    <a
+                      href={`tel:${site.phones[0].tel}`}
+                      className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
+                    >
                       <Phone className="size-4" aria-hidden="true" />
                       {site.phones[0].display}
                     </a>
                   </div>
                 </div>
               ) : null}
-              <h2 className="text-h3 mt-10">{page.complianceTitle}</h2>
-              <p className="measure mt-3 text-muted">{about.compliance}</p>
+              <h2 className="mt-10 text-h3">{page.complianceTitle}</h2>
+              <p className="mt-3 text-muted measure">{about.compliance}</p>
               <LicenceBlock className="mt-6" />
             </section>
 

@@ -30,12 +30,23 @@ export async function Industries() {
   return (
     <Section tone="alt" labelledBy="industries-title">
       <Container>
-        <SectionHeader id="industries-title" eyebrow={page.industries.eyebrow} title={page.industries.title} intro={page.industries.intro} />
+        <SectionHeader
+          id="industries-title"
+          eyebrow={page.industries.eyebrow}
+          title={page.industries.title}
+          intro={page.industries.intro}
+        />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((it, i) => {
             const wide = i === 0 || i === 5;
             return (
-              <li key={it.key} data-reveal suppressHydrationWarning style={revealDelay(i)} className={cx("h-full", spans[i])}>
+              <li
+                key={it.key}
+                data-reveal
+                suppressHydrationWarning
+                style={revealDelay(i)}
+                className={cx("h-full", spans[i])}
+              >
                 <article
                   className={cx(
                     "group relative flex h-full overflow-hidden rounded-2xl border border-border bg-surface shadow-card transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/50",
@@ -53,13 +64,16 @@ export async function Industries() {
                   ) : null}
                   <div className="flex flex-1 flex-col p-6">
                     <IconTile name={it.icon} />
-                    <h3 className="text-h3 mt-4">
+                    <h3 className="mt-4 text-h3">
                       <Link href={it.href} className="after:absolute after:inset-0 focus-visible:outline-none">
                         {it.title}
                       </Link>
                     </h3>
                     <p className="mt-2 flex-1 text-[0.9375rem] text-muted">{it.text}</p>
-                    <span aria-hidden="true" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                    <span
+                      aria-hidden="true"
+                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
+                    >
                       {it.linkLabel}
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
                     </span>

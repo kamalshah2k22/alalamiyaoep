@@ -23,9 +23,18 @@ type TabId = (typeof TABS)[number]["id"];
  * Two forms in accessible tabs. The URL hash (#request-manpower or
  * #register-interest) selects a tab, so other pages can link straight to a form.
  */
-export function ContactForms({ labels, options }: { labels: { employer: string; seeker: string }; options: FormOptions }) {
+export function ContactForms({
+  labels,
+  options,
+}: {
+  labels: { employer: string; seeker: string };
+  options: FormOptions;
+}) {
   const [active, setActive] = useState<TabId>("request-manpower");
-  const tabRefs = useRef<Record<TabId, HTMLButtonElement | null>>({ "request-manpower": null, "register-interest": null });
+  const tabRefs = useRef<Record<TabId, HTMLButtonElement | null>>({
+    "request-manpower": null,
+    "register-interest": null,
+  });
   const names: Record<TabId, string> = { "request-manpower": labels.employer, "register-interest": labels.seeker };
 
   useEffect(() => {
@@ -50,7 +59,8 @@ export function ContactForms({ labels, options }: { labels: { employer: string; 
   function onKey(e: KeyboardEvent<HTMLDivElement>) {
     const i = TABS.findIndex((t) => t.id === active);
     const rtl = document.documentElement.dir === "rtl";
-    const next = e.key === (rtl ? "ArrowLeft" : "ArrowRight") ? 1 : e.key === (rtl ? "ArrowRight" : "ArrowLeft") ? -1 : 0;
+    const next =
+      e.key === (rtl ? "ArrowLeft" : "ArrowRight") ? 1 : e.key === (rtl ? "ArrowRight" : "ArrowLeft") ? -1 : 0;
     if (next) {
       e.preventDefault();
       select(TABS[(i + next + TABS.length) % TABS.length].id, true);
@@ -65,7 +75,12 @@ export function ContactForms({ labels, options }: { labels: { employer: string; 
       {/* Anchor targets so /contact#request-manpower and #register-interest resolve. */}
       <span id="request-manpower" className="sr-only" />
       <span id="register-interest" className="sr-only" />
-      <div role="tablist" aria-label="Choose a form" className="grid grid-cols-2 gap-1 rounded-2xl border border-border bg-surface-alt p-1" onKeyDown={onKey}>
+      <div
+        role="tablist"
+        aria-label="Choose a form"
+        className="grid grid-cols-2 gap-1 rounded-2xl border border-border bg-surface-alt p-1"
+        onKeyDown={onKey}
+      >
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -91,7 +106,15 @@ export function ContactForms({ labels, options }: { labels: { employer: string; 
       </div>
 
       {TABS.map((t) => (
-        <div key={t.id} id={`panel-${t.id}`} role="tabpanel" aria-labelledby={`tab-${t.id}`} hidden={active !== t.id} tabIndex={0} className="mt-6 focus-visible:outline-offset-4">
+        <div
+          key={t.id}
+          id={`panel-${t.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${t.id}`}
+          hidden={active !== t.id}
+          tabIndex={0}
+          className="mt-6 focus-visible:outline-offset-4"
+        >
           {t.id === "request-manpower" ? <EmployerForm options={options} /> : <SeekerForm options={options} />}
         </div>
       ))}

@@ -64,22 +64,37 @@ export function PageHero({
 }) {
   const onBand = variant === "band";
   return (
-    <div className={cx("relative overflow-hidden", onBand ? "bg-band text-band-text" : "border-b border-border bg-surface-alt/60")}>
+    <div
+      className={cx(
+        "relative overflow-hidden",
+        onBand ? "bg-band text-band-text" : "border-b border-border bg-surface-alt/60",
+      )}
+    >
       {onBand ? <BandPattern /> : null}
       <Container className={cx("relative", variant === "split" ? "py-12 md:py-16" : "py-12 md:py-20")}>
-        <div className={onBand ? "[&_a]:text-band-muted [&_nav_span]:text-band-text [&_ol]:text-band-muted" : undefined}>
+        <div
+          className={onBand ? "[&_a]:text-band-muted [&_nav_span]:text-band-text [&_ol]:text-band-muted" : undefined}
+        >
           <Breadcrumbs items={crumbs} />
         </div>
         <div className={cx(variant === "split" && image ? "grid items-center gap-10 lg:grid-cols-12" : "")}>
           <div className={cx(variant === "split" && image ? "lg:col-span-6" : "max-w-[760px]")}>
             {eyebrow ? <Eyebrow onBand={onBand}>{eyebrow}</Eyebrow> : null}
             <h1 className="text-h1">{title}</h1>
-            {lead ? <div className={cx("text-lead measure mt-5", onBand ? "text-band-muted" : "text-muted")}>{lead}</div> : null}
+            {lead ? (
+              <div className={cx("mt-5 text-lead measure", onBand ? "text-band-muted" : "text-muted")}>{lead}</div>
+            ) : null}
             {children ? <div className="mt-8">{children}</div> : null}
           </div>
           {variant === "split" && image ? (
             <div className="lg:col-span-6">
-              <ImageSlot image={image} priority sizes="(min-width: 1024px) 560px, 100vw" className="aspect-[4/3] rounded-3xl" variant="contour" />
+              <ImageSlot
+                image={image}
+                priority
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="aspect-[4/3] rounded-3xl"
+                variant="contour"
+              />
             </div>
           ) : null}
         </div>
@@ -89,7 +104,5 @@ export function PageHero({
 }
 
 function BandPattern() {
-  return (
-    <span aria-hidden="true" className="pattern pattern-rings inset-0 text-band-text/[0.06]" />
-  );
+  return <span aria-hidden="true" className="pattern inset-0 pattern-rings text-band-text/[0.06]" />;
 }

@@ -27,12 +27,21 @@ export async function generateMetadata({ params }: PageProps<"/job-seekers/field
   const { field: slug } = await params;
   const field = await getFieldBySlug(slug);
   if (!field) return {};
-  return pageMetadata({ title: `${field.title} jobs abroad`, description: field.metaDescription, path: `/job-seekers/fields/${field.slug}` });
+  return pageMetadata({
+    title: `${field.title} jobs abroad`,
+    description: field.metaDescription,
+    path: `/job-seekers/fields/${field.slug}`,
+  });
 }
 
 export default async function FieldPage({ params }: PageProps<"/job-seekers/fields/[field]">) {
   const { field: slug } = await params;
-  const [field, all, labels, seekers] = await Promise.all([getFieldBySlug(slug), getFields(), getPageContent("field"), getPageContent("jobSeekers")]);
+  const [field, all, labels, seekers] = await Promise.all([
+    getFieldBySlug(slug),
+    getFields(),
+    getPageContent("field"),
+    getPageContent("jobSeekers"),
+  ]);
   if (!field) notFound();
   const others = all.filter((f) => f.slug !== field.slug);
 
@@ -66,7 +75,12 @@ export default async function FieldPage({ params }: PageProps<"/job-seekers/fiel
                 </h2>
                 <ul className="mt-6 grid gap-4 sm:grid-cols-2">
                   {field.roles.map((r) => (
-                    <li key={r.name} className="rounded-2xl border border-border bg-surface p-5" data-reveal suppressHydrationWarning>
+                    <li
+                      key={r.name}
+                      className="rounded-2xl border border-border bg-surface p-5"
+                      data-reveal
+                      suppressHydrationWarning
+                    >
                       <h3 className="font-display font-semibold">{r.name}</h3>
                       <p className="mt-1 text-[0.9375rem] text-muted">{r.detail}</p>
                     </li>
@@ -103,7 +117,10 @@ export default async function FieldPage({ params }: PageProps<"/job-seekers/fiel
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 text-sm text-muted">Do not send passport or CNIC copies through this website. We will ask for documents in person when they are needed.</p>
+                <p className="mt-6 text-sm text-muted">
+                  Do not send passport or CNIC copies through this website. We will ask for documents in person when
+                  they are needed.
+                </p>
               </section>
 
               <p className="flex gap-3 rounded-2xl border border-border p-5 text-[0.9375rem] text-muted">
@@ -121,7 +138,10 @@ export default async function FieldPage({ params }: PageProps<"/job-seekers/fiel
                   <ul className="mt-4 space-y-1">
                     {others.map((o) => (
                       <li key={o.slug}>
-                        <Link href={`/job-seekers/fields/${o.slug}`} className="flex min-h-12 items-center gap-3 rounded-xl px-2 hover:bg-surface-alt">
+                        <Link
+                          href={`/job-seekers/fields/${o.slug}`}
+                          className="flex min-h-12 items-center gap-3 rounded-xl px-2 hover:bg-surface-alt"
+                        >
                           <IconTile name={o.icon} size="sm" />
                           <span className="font-medium">{o.title}</span>
                         </Link>
@@ -129,8 +149,12 @@ export default async function FieldPage({ params }: PageProps<"/job-seekers/fiel
                     ))}
                   </ul>
                 </nav>
-                <Link href="/job-seekers/stay-safe" className="block rounded-2xl border border-border border-s-4 border-s-accent bg-surface p-5 text-[0.9375rem] hover:border-primary">
-                  <span className="font-semibold">Stay safe:</span> check our licence and learn the warning signs of recruitment fraud.
+                <Link
+                  href="/job-seekers/stay-safe"
+                  className="block rounded-2xl border border-s-4 border-border border-s-accent bg-surface p-5 text-[0.9375rem] hover:border-primary"
+                >
+                  <span className="font-semibold">Stay safe:</span> check our licence and learn the warning signs of
+                  recruitment fraud.
                 </Link>
               </div>
             </aside>

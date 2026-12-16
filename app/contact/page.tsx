@@ -20,7 +20,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
-  const [page, site, destinations, fields] = await Promise.all([getPageContent("contact"), getSite(), getDestinations(), getFields()]);
+  const [page, site, destinations, fields] = await Promise.all([
+    getPageContent("contact"),
+    getSite(),
+    getDestinations(),
+    getFields(),
+  ]);
   const a = site.address;
   const options = {
     countries: [...destinations.map((d) => d.name), "Other Gulf country"],
@@ -49,8 +54,8 @@ export default async function ContactPage() {
             <p role="status" className="mb-8 flex gap-3 rounded-xl border border-accent/60 bg-surface p-4 text-sm">
               <TriangleAlert className="mt-0.5 size-5 shrink-0 text-accent-text" aria-hidden="true" />
               <span>
-                <strong>Preview notice:</strong> email delivery is not configured (EMAIL_PROVIDER is empty). Form submissions are validated and logged on
-                the server, but no email is sent.
+                <strong>Preview notice:</strong> email delivery is not configured (EMAIL_PROVIDER is empty). Form
+                submissions are validated and logged on the server, but no email is sent.
               </span>
             </p>
           ) : null}
@@ -66,20 +71,32 @@ export default async function ContactPage() {
                 <ul className="mt-4 space-y-1">
                   {site.phones.map((p) => (
                     <li key={p.tel}>
-                      <a href={`tel:${p.tel}`} className="flex min-h-12 items-center gap-3 rounded-xl px-2 font-semibold hover:bg-surface-alt">
+                      <a
+                        href={`tel:${p.tel}`}
+                        className="flex min-h-12 items-center gap-3 rounded-xl px-2 font-semibold hover:bg-surface-alt"
+                      >
                         <Phone className="size-5 text-primary" aria-hidden="true" />
                         {p.display}
                       </a>
                     </li>
                   ))}
                   <li>
-                    <a href={`mailto:${site.email.value}`} className="flex min-h-12 items-center gap-3 rounded-xl px-2 font-semibold break-all hover:bg-surface-alt">
+                    <a
+                      href={`mailto:${site.email.value}`}
+                      className="flex min-h-12 items-center gap-3 rounded-xl px-2 font-semibold break-all hover:bg-surface-alt"
+                    >
                       <Mail className="size-5 shrink-0 text-primary" aria-hidden="true" />
                       {site.email.value}
                     </a>
                   </li>
                 </ul>
-                <ButtonLink href={whatsappHref(site.whatsapp.value, site.whatsappMessages.general)} variant="whatsapp" className="mt-4 w-full" target="_blank" rel="noopener noreferrer">
+                <ButtonLink
+                  href={whatsappHref(site.whatsapp.value, site.whatsappMessages.general)}
+                  variant="whatsapp"
+                  className="mt-4 w-full"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <MessageCircle className="size-5" aria-hidden="true" />
                   Message us on WhatsApp
                 </ButtonLink>

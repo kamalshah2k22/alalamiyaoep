@@ -29,7 +29,7 @@ export const site = {
   officeHours: ph("Monday to Saturday, 10:00 to 18:00 (Pakistan time)", "Confirm real office hours."),
   contactPerson: {
     name: ok("M. Bilal Shah"),
-    title: ph("Chief Executive", "Confirm title and that he agrees to be named."),
+    title: ph("Chief Executive", "Confirm the title and that they agree to be named."),
     show: true,
   },
   /** Add only real, owned profiles. Nothing renders while this list is empty. */

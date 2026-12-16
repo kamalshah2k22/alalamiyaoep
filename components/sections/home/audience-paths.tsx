@@ -19,7 +19,8 @@ export async function AudiencePaths() {
           {cols.map((c, i) => (
             <article
               key={c.href}
-              data-reveal suppressHydrationWarning
+              data-reveal
+              suppressHydrationWarning
               style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
               className={cx(
                 "relative flex flex-col overflow-hidden rounded-3xl border p-7 md:p-10",
@@ -34,8 +35,8 @@ export async function AudiencePaths() {
               >
                 <c.Icon className="size-6" aria-hidden="true" />
               </span>
-              <h3 className="text-h2 mt-6">{c.title}</h3>
-              <p className="text-lead mt-2 text-muted">{c.lead}</p>
+              <h3 className="mt-6 text-h2">{c.title}</h3>
+              <p className="mt-2 text-lead text-muted">{c.lead}</p>
               <ul className="mt-6 flex-1 space-y-3">
                 {c.points.map((p) => (
                   <li key={p} className="flex gap-3">

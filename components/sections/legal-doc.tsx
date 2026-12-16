@@ -25,7 +25,10 @@ export function LegalDocument({ doc, path }: { doc: LegalDoc; path: string }) {
               <ol className="grid gap-1 sm:grid-cols-2">
                 {doc.sections.map((s, i) => (
                   <li key={s.heading}>
-                    <a href={`#s-${i + 1}`} className="inline-flex min-h-10 items-center text-[0.9375rem] text-primary hover:underline">
+                    <a
+                      href={`#s-${i + 1}`}
+                      className="inline-flex min-h-10 items-center text-[0.9375rem] text-primary hover:underline"
+                    >
                       {i + 1}. {s.heading}
                     </a>
                   </li>
@@ -39,7 +42,7 @@ export function LegalDocument({ doc, path }: { doc: LegalDoc; path: string }) {
                     {i + 1}. {s.heading}
                     {s.legalReview ? <LegalReviewTag /> : null}
                   </h2>
-                  <div className="measure mt-3 space-y-3 text-muted">
+                  <div className="mt-3 space-y-3 text-muted measure">
                     {s.body.map((p) => (
                       <p key={p}>{p}</p>
                     ))}

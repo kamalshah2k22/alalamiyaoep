@@ -33,11 +33,16 @@ export async function Footer() {
           <nav aria-label="Footer" className="grid gap-8 sm:grid-cols-3 lg:col-span-5 xl:col-span-6">
             {nav.footer.map((group) => (
               <div key={group.heading}>
-                <h3 className="font-display text-sm font-semibold tracking-[0.06em] text-band-text uppercase">{group.heading}</h3>
+                <h3 className="font-display text-sm font-semibold tracking-[0.06em] text-band-text uppercase">
+                  {group.heading}
+                </h3>
                 <ul className="mt-4 space-y-1">
                   {group.links.map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="inline-flex min-h-10 items-center text-[0.9375rem] text-band-muted hover:text-band-text hover:underline">
+                      <Link
+                        href={l.href}
+                        className="inline-flex min-h-10 items-center text-[0.9375rem] text-band-muted hover:text-band-text hover:underline"
+                      >
                         {l.label}
                       </Link>
                     </li>
@@ -65,7 +70,10 @@ export async function Footer() {
                 </p>
               ))}
               <p>
-                <a href={`mailto:${site.email.value}`} className="inline-flex min-h-10 items-center gap-2.5 break-all hover:text-band-text">
+                <a
+                  href={`mailto:${site.email.value}`}
+                  className="inline-flex min-h-10 items-center gap-2.5 break-all hover:text-band-text"
+                >
                   <Mail className="size-4 shrink-0 text-accent" aria-hidden="true" />
                   {site.email.value}
                 </a>
@@ -82,7 +90,12 @@ export async function Footer() {
               <ul className="mt-5 flex gap-3">
                 {site.social.map((s) => (
                   <li key={s.url}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sm text-band-muted underline hover:text-band-text">
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-band-muted underline hover:text-band-text"
+                    >
                       {s.network}
                     </a>
                   </li>

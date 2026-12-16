@@ -52,21 +52,39 @@ export default async function ServicesPage() {
               const field = s.relatedField ? fields.find((f) => f.slug === s.relatedField) : undefined;
               const flip = i % 2 === 1;
               return (
-                <article key={s.slug} id={s.slug} aria-labelledby={`${s.slug}-title`} className="grid scroll-mt-28 items-start gap-8 lg:grid-cols-12 lg:gap-14">
-                  <div className={cx("lg:col-span-5", flip && "lg:order-2 lg:col-start-8")} data-reveal suppressHydrationWarning>
-                    <ImageSlot image={s.image} sizes="(min-width: 1024px) 460px, 100vw" className="aspect-[4/3] rounded-3xl" variant={i % 3 === 0 ? "contour" : i % 3 === 1 ? "grid" : "lines"} />
+                <article
+                  key={s.slug}
+                  id={s.slug}
+                  aria-labelledby={`${s.slug}-title`}
+                  className="grid scroll-mt-28 items-start gap-8 lg:grid-cols-12 lg:gap-14"
+                >
+                  <div
+                    className={cx("lg:col-span-5", flip && "lg:order-2 lg:col-start-8")}
+                    data-reveal
+                    suppressHydrationWarning
+                  >
+                    <ImageSlot
+                      image={s.image}
+                      sizes="(min-width: 1024px) 460px, 100vw"
+                      className="aspect-[4/3] rounded-3xl"
+                      variant={i % 3 === 0 ? "contour" : i % 3 === 1 ? "grid" : "lines"}
+                    />
                   </div>
-                  <div className={cx("lg:col-span-7", flip && "lg:order-1 lg:col-start-1 lg:row-start-1")} data-reveal suppressHydrationWarning>
+                  <div
+                    className={cx("lg:col-span-7", flip && "lg:order-1 lg:col-start-1 lg:row-start-1")}
+                    data-reveal
+                    suppressHydrationWarning
+                  >
                     <div className="flex items-center gap-4">
                       <IconTile name={s.icon} />
                       <span className="font-display text-sm font-semibold text-accent-text">
                         {String(i + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
                       </span>
                     </div>
-                    <h2 id={`${s.slug}-title`} className="text-h2 mt-5">
+                    <h2 id={`${s.slug}-title`} className="mt-5 text-h2">
                       {s.title}
                     </h2>
-                    <p className="text-lead measure mt-3 text-muted">{s.description}</p>
+                    <p className="mt-3 text-lead text-muted measure">{s.description}</p>
                     <div className="mt-8 grid gap-8 sm:grid-cols-2">
                       <div>
                         <h3 className="text-sm font-semibold tracking-[0.06em] uppercase">{page.rolesLabel}</h3>
@@ -92,7 +110,11 @@ export default async function ServicesPage() {
                     </div>
                     <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
                       <ButtonLink href="/contact#request-manpower">{s.cta}</ButtonLink>
-                      {field ? <ArrowLink href={`/job-seekers/fields/${field.slug}`}>Job seeker view: {field.shortTitle}</ArrowLink> : null}
+                      {field ? (
+                        <ArrowLink href={`/job-seekers/fields/${field.slug}`}>
+                          Job seeker view: {field.shortTitle}
+                        </ArrowLink>
+                      ) : null}
                     </div>
                   </div>
                 </article>

@@ -25,8 +25,18 @@ export function OfficeMap({ site, className }: { site: SiteData; className?: str
           referrerPolicy="no-referrer-when-downgrade"
         />
       ) : (
-        <div className="relative flex aspect-[4/3] items-center justify-center bg-surface-alt" title={showPlaceholderMarkers ? "Placeholder: map embed URL to be supplied" : undefined}>
-          <svg aria-hidden="true" className="absolute inset-0 size-full text-border" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 300" fill="none" stroke="currentColor">
+        <div
+          className="relative flex aspect-[4/3] items-center justify-center bg-surface-alt"
+          title={showPlaceholderMarkers ? "Placeholder: map embed URL to be supplied" : undefined}
+        >
+          <svg
+            aria-hidden="true"
+            className="absolute inset-0 size-full text-border"
+            preserveAspectRatio="xMidYMid slice"
+            viewBox="0 0 400 300"
+            fill="none"
+            stroke="currentColor"
+          >
             <path d="M0 90 H400 M0 210 H400 M120 0 V300 M280 0 V300" strokeWidth="14" />
             <path d="M0 150 H400 M200 0 V300" strokeWidth="6" />
           </svg>
@@ -40,7 +50,12 @@ export function OfficeMap({ site, className }: { site: SiteData; className?: str
           ) : null}
         </div>
       )}
-      <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-between gap-2 border-t border-border px-5 font-semibold text-primary hover:bg-surface-alt">
+      <a
+        href={mapsHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex min-h-12 items-center justify-between gap-2 border-t border-border px-5 font-semibold text-primary hover:bg-surface-alt"
+      >
         Open in Google Maps
         <ExternalLink className="size-4" aria-hidden="true" />
         <span className="sr-only"> (opens in a new tab)</span>

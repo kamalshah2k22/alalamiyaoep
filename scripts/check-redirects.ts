@@ -42,7 +42,9 @@ async function main() {
     const locPath = loc ? new URL(loc, base).pathname : undefined;
     const ok = res.status === c.status && (!c.location || locPath === c.location);
     if (!ok) failed++;
-    console.log(`${ok ? "ok  " : "FAIL"} ${res.status} ${c.path}${loc ? ` -> ${locPath}` : ""}${ok ? "" : `  (expected ${c.status}${c.location ? ` -> ${c.location}` : ""})`}`);
+    console.log(
+      `${ok ? "ok  " : "FAIL"} ${res.status} ${c.path}${loc ? ` -> ${locPath}` : ""}${ok ? "" : `  (expected ${c.status}${c.location ? ` -> ${c.location}` : ""})`}`,
+    );
   }
   if (failed) {
     console.error(`\n${failed} check(s) failed.`);

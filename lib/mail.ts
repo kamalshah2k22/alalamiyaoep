@@ -68,7 +68,14 @@ export async function deliverContact(payload: ContactPayload): Promise<{ mode: D
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [to], subject: msg.subject, text: msg.text, html: msg.html, reply_to: msg.replyTo }),
+      body: JSON.stringify({
+        from,
+        to: [to],
+        subject: msg.subject,
+        text: msg.text,
+        html: msg.html,
+        reply_to: msg.replyTo,
+      }),
     });
     if (!res.ok) throw new Error(`Resend responded ${res.status}: ${(await res.text()).slice(0, 200)}`);
     return { mode };

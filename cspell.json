@@ -1,14 +1,8 @@
 {
   "version": "0.2",
   "language": "en-GB",
-  "import": [
-    "@cspell/dict-en-gb/cspell-ext.json"
-  ],
-  "ignorePaths": [
-    "node_modules",
-    ".next",
-    "package-lock.json"
-  ],
+  "import": ["@cspell/dict-en-gb/cspell-ext.json"],
+  "ignorePaths": ["node_modules", ".next", "package-lock.json", "AGENTS.md"],
   "ignoreRegExpList": [
     "/\\b[a-z]+-[a-z-]+\\b/g",
     "/https?:\\/\\/\\S+/g",
@@ -101,6 +95,9 @@
     "wa",
     "Tradesperson",
     "tradespeople",
-    "Tradespeople"
+    "Tradespeople",
+    "DMARC",
+    "alalamiyaoep",
+    "uncategorized"
   ]
 }

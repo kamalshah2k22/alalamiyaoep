@@ -23,6 +23,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const url = (p: string) => `${siteUrl}${p === "/" ? "" : p}`;
   return [
     ...STATIC_ROUTES.map((r) => ({ url: url(r.path), changeFrequency: "monthly" as const, priority: r.priority })),
-    ...fields.map((f) => ({ url: url(`/job-seekers/fields/${f.slug}`), changeFrequency: "monthly" as const, priority: 0.6 })),
+    ...fields.map((f) => ({
+      url: url(`/job-seekers/fields/${f.slug}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
   ];
 }

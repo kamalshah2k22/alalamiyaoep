@@ -75,7 +75,15 @@ const ICONS: Record<IconKey, LucideIcon> = {
   headset: Headset,
 };
 
-export function Icon({ name, className = "size-5", strokeWidth = 1.75 }: { name: IconKey | string; className?: string; strokeWidth?: number }) {
+export function Icon({
+  name,
+  className = "size-5",
+  strokeWidth = 1.75,
+}: {
+  name: IconKey | string;
+  className?: string;
+  strokeWidth?: number;
+}) {
   const Cmp = ICONS[name as IconKey] ?? BadgeCheck;
   return <Cmp className={className} strokeWidth={strokeWidth} aria-hidden="true" focusable="false" />;
 }

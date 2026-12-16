@@ -9,9 +9,20 @@ const ORIGIN = { x: 88, y: 22 };
  * not to scale, and come from content data. The graphic is decorative; the
  * country names are real text so they stay readable and translatable.
  */
-export function DestinationsMap({ destinations, className }: { destinations: readonly Destination[]; className?: string }) {
+export function DestinationsMap({
+  destinations,
+  className,
+}: {
+  destinations: readonly Destination[];
+  className?: string;
+}) {
   return (
-    <figure className={cx("relative aspect-[16/11] w-full overflow-hidden rounded-3xl border border-border bg-surface", className)}>
+    <figure
+      className={cx(
+        "relative aspect-[16/11] w-full overflow-hidden rounded-3xl border border-border bg-surface",
+        className,
+      )}
+    >
       <svg viewBox="0 0 100 68.75" className="absolute inset-0 size-full" aria-hidden="true" preserveAspectRatio="none">
         <defs>
           <pattern id="dest-dots" width="3" height="3" patternUnits="userSpaceOnUse">
@@ -41,14 +52,35 @@ export function DestinationsMap({ destinations, className }: { destinations: rea
 
       <Marker x={ORIGIN.x} y={ORIGIN.y} label="Islamabad" sub="Pakistan" origin />
       {destinations.map((d) => (
-        <Marker key={d.slug} x={d.map.x} y={d.map.y} label={d.shortName} sub={d.cities[0]} placeholder={d.status === "placeholder" ? d.note : undefined} />
+        <Marker
+          key={d.slug}
+          x={d.map.x}
+          y={d.map.y}
+          label={d.shortName}
+          sub={d.cities[0]}
+          placeholder={d.status === "placeholder" ? d.note : undefined}
+        />
       ))}
       <figcaption className="absolute end-4 bottom-3 text-xs text-muted">Schematic, not to scale</figcaption>
     </figure>
   );
 }
 
-function Marker({ x, y, label, sub, origin = false, placeholder }: { x: number; y: number; label: string; sub: string; origin?: boolean; placeholder?: string }) {
+function Marker({
+  x,
+  y,
+  label,
+  sub,
+  origin = false,
+  placeholder,
+}: {
+  x: number;
+  y: number;
+  label: string;
+  sub: string;
+  origin?: boolean;
+  placeholder?: string;
+}) {
   const alignEnd = x > 70;
   return (
     <div className="absolute" style={{ left: `${x}%`, top: `${y}%` }}>
@@ -58,7 +90,12 @@ function Marker({ x, y, label, sub, origin = false, placeholder }: { x: number; 
           origin ? "size-4 bg-accent ring-accent/25" : "size-3.5 bg-primary ring-primary/20",
         )}
       />
-      <span className={cx("absolute top-2.5 whitespace-nowrap", alignEnd ? "end-0 translate-x-3 text-end" : "start-0 -translate-x-3")}>
+      <span
+        className={cx(
+          "absolute top-2.5 whitespace-nowrap",
+          alignEnd ? "end-0 translate-x-3 text-end" : "start-0 -translate-x-3",
+        )}
+      >
         <span className="block font-display text-sm font-semibold text-fg sm:text-base">
           {placeholder ? <Ph v={{ value: label, status: "placeholder", note: placeholder }} /> : label}
         </span>

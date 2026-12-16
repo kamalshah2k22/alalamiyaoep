@@ -62,7 +62,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <ContactActions phone={site.phones[0]} whatsapp={{ number: site.whatsapp.value, messages: site.whatsappMessages }} />
+        <ContactActions
+          phone={site.phones[0]}
+          whatsapp={{ number: site.whatsapp.value, messages: site.whatsappMessages }}
+        />
         <RevealObserver />
         <JsonLd data={organizationJsonLd(site, licence)} />
       </body>

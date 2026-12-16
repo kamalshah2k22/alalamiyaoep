@@ -88,7 +88,7 @@ export function MobileMenu({ items, cta, phone, whatsapp }: Props) {
                     {item.label}
                   </Link>
                   {item.children ? (
-                    <ul className="mb-2 ms-3 border-s border-border ps-3">
+                    <ul className="ms-3 mb-2 border-s border-border ps-3">
                       {item.children
                         .filter((c) => c.href !== item.href)
                         .map((child) => (
@@ -119,7 +119,10 @@ export function MobileMenu({ items, cta, phone, whatsapp }: Props) {
               {cta.label}
             </Link>
             <div className="grid grid-cols-2 gap-3">
-              <a href={`tel:${phone.tel}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border-strong/60 font-semibold">
+              <a
+                href={`tel:${phone.tel}`}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border-strong/60 font-semibold"
+              >
                 <Phone className="size-5" aria-hidden="true" /> Call
               </a>
               <a

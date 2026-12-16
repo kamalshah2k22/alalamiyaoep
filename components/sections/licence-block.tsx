@@ -7,7 +7,13 @@ import { cx } from "@/components/ui/layout";
  * The licence block. Shown in the footer, on About, Contact and Stay safe.
  * Every value stays marked as a placeholder until the owner verifies it.
  */
-export async function LicenceBlock({ variant = "card", className }: { variant?: "card" | "band" | "compact"; className?: string }) {
+export async function LicenceBlock({
+  variant = "card",
+  className,
+}: {
+  variant?: "card" | "band" | "compact";
+  className?: string;
+}) {
   const lic = await getLicence();
   const onBand = variant === "band";
 
@@ -21,7 +27,10 @@ export async function LicenceBlock({ variant = "card", className }: { variant?: 
       )}
     >
       <div className="flex items-start gap-3">
-        <BadgeCheck className={cx("mt-0.5 size-6 shrink-0", onBand ? "text-accent" : "text-accent-text")} aria-hidden="true" />
+        <BadgeCheck
+          className={cx("mt-0.5 size-6 shrink-0", onBand ? "text-accent" : "text-accent-text")}
+          aria-hidden="true"
+        />
         <div className="min-w-0">
           <p className={cx("font-display font-semibold", onBand ? "text-band-text" : "text-fg")}>
             OEP Licence No. <Ph v={lic.number} />

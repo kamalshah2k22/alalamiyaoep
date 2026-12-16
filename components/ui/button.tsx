@@ -27,7 +27,10 @@ export function ButtonLink({
   size = "md",
   external = false,
   ...rest
-}: Common & { href: string; external?: boolean } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className">) {
+}: Common & { href: string; external?: boolean } & Omit<
+    React.AnchorHTMLAttributes<HTMLAnchorElement>,
+    "href" | "className"
+  >) {
   const cls = cx(base, variants[variant], size === "lg" && "min-h-12 px-6 text-base", className);
   const isRaw = external || /^(https?:|tel:|mailto:)/.test(href);
   if (isRaw) {

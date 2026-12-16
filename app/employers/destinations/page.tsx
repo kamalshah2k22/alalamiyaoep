@@ -35,7 +35,11 @@ export default async function DestinationsPage() {
             <div className="lg:col-span-7" data-reveal suppressHydrationWarning>
               <DestinationsMap destinations={destinations} />
             </div>
-            <aside className="rounded-2xl border border-border bg-surface-alt p-6 lg:col-span-5" data-reveal suppressHydrationWarning>
+            <aside
+              className="rounded-2xl border border-border bg-surface-alt p-6 lg:col-span-5"
+              data-reveal
+              suppressHydrationWarning
+            >
               <p className="flex gap-3 text-[0.9375rem] text-muted">
                 <Info className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
                 <span>{page.editorialNote}</span>
@@ -44,7 +48,10 @@ export default async function DestinationsPage() {
                 <ul className="grid gap-2">
                   {destinations.map((d) => (
                     <li key={d.slug}>
-                      <a href={`#${d.slug}`} className="flex min-h-11 items-center justify-between rounded-xl bg-surface px-4 font-semibold hover:text-primary">
+                      <a
+                        href={`#${d.slug}`}
+                        className="flex min-h-11 items-center justify-between rounded-xl bg-surface px-4 font-semibold hover:text-primary"
+                      >
                         {d.name}
                         <span className="text-sm font-normal text-muted">{d.cities[0]}</span>
                       </a>
@@ -61,18 +68,29 @@ export default async function DestinationsPage() {
         <Container>
           <div className="grid gap-6">
             {destinations.map((d) => (
-              <article key={d.slug} id={d.slug} aria-labelledby={`${d.slug}-title`} className="scroll-mt-28 rounded-3xl border border-border bg-surface p-7 md:p-10" data-reveal suppressHydrationWarning>
+              <article
+                key={d.slug}
+                id={d.slug}
+                aria-labelledby={`${d.slug}-title`}
+                className="scroll-mt-28 rounded-3xl border border-border bg-surface p-7 md:p-10"
+                data-reveal
+                suppressHydrationWarning
+              >
                 <div className="grid gap-8 lg:grid-cols-12">
                   <div className="lg:col-span-5">
                     <h2 id={`${d.slug}-title`} className="text-h2">
-                      {d.status === "placeholder" ? <Ph v={{ value: d.name, status: "placeholder", note: d.note }} /> : d.name}
+                      {d.status === "placeholder" ? (
+                        <Ph v={{ value: d.name, status: "placeholder", note: d.note }} />
+                      ) : (
+                        d.name
+                      )}
                     </h2>
                     <p className="mt-3 flex items-center gap-2 text-sm text-muted">
                       <MapPin className="size-4 text-primary" aria-hidden="true" />
                       <span className="sr-only">{page.citiesLabel}: </span>
                       {d.cities.join(", ")}
                     </p>
-                    <p className="measure mt-4 text-muted">{d.overview}</p>
+                    <p className="mt-4 text-muted measure">{d.overview}</p>
                   </div>
                   <div className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
                     <div>

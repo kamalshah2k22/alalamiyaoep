@@ -15,7 +15,12 @@ export const destinations = [
     map: { x: 14, y: 62 },
     overview:
       "Saudi Arabia is the main Gulf destination for Pakistani workers. Construction, infrastructure and industrial projects run across the country.",
-    sectors: ["Building and infrastructure construction", "Industrial and plant maintenance", "Transport and logistics", "Facilities and building services"],
+    sectors: [
+      "Building and infrastructure construction",
+      "Industrial and plant maintenance",
+      "Transport and logistics",
+      "Facilities and building services",
+    ],
     goodToKnow: [
       "Work visas are issued against an employer's approved demand.",
       "A medical examination at an approved centre is part of the process.",
@@ -31,7 +36,12 @@ export const destinations = [
     map: { x: 60, y: 68 },
     overview:
       "The UAE has a large and varied labour market, with steady demand for building services, maintenance and technical trades.",
-    sectors: ["Building construction and fit-out", "AC and building maintenance", "Facilities management", "Transport and logistics"],
+    sectors: [
+      "Building construction and fit-out",
+      "AC and building maintenance",
+      "Facilities management",
+      "Transport and logistics",
+    ],
     goodToKnow: [
       "Each emirate has its own authorities, but the visa process is national.",
       "Employers often look for maintenance and fit-out experience.",

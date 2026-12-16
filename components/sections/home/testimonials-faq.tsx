@@ -22,7 +22,7 @@ export async function Testimonials() {
           <PhBlock status="placeholder" note="Add consented testimonials in content/testimonials.ts">
             <figure className="max-w-3xl rounded-3xl border border-dashed border-border-strong/60 bg-surface p-8">
               <Quote className="size-8 text-accent" aria-hidden="true" />
-              <blockquote className="text-lead mt-4 text-muted">
+              <blockquote className="mt-4 text-lead text-muted">
                 A client quote will appear here once the client has given written permission to publish it.
               </blockquote>
               <figcaption className="mt-4 text-sm text-muted">Name and role of the client</figcaption>
@@ -34,7 +34,7 @@ export async function Testimonials() {
               <li key={t.name}>
                 <figure className="h-full rounded-3xl border border-border bg-surface p-8">
                   <Quote className="size-8 text-accent" aria-hidden="true" />
-                  <blockquote className="text-lead mt-4">{t.quote}</blockquote>
+                  <blockquote className="mt-4 text-lead">{t.quote}</blockquote>
                   <figcaption className="mt-4 text-sm text-muted">
                     <span className="font-semibold text-fg">{t.name}</span>, {t.role}
                   </figcaption>

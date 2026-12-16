@@ -46,7 +46,10 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={toggle}
-      className={cx("inline-flex size-11 items-center justify-center rounded-xl text-fg transition-colors hover:bg-surface-alt hover:text-primary", className)}
+      className={cx(
+        "inline-flex size-11 items-center justify-center rounded-xl text-fg transition-colors hover:bg-surface-alt hover:text-primary",
+        className,
+      )}
       aria-label="Switch between light and dark theme"
       title="Switch theme"
     >

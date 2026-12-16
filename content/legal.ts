@@ -7,7 +7,8 @@ import { ph } from "./_helpers";
 
 export const privacy = {
   title: "Privacy policy",
-  description: "How Al Alamiya Overseas Employment Promoters collects, uses and protects the information you share through this website.",
+  description:
+    "How Al Alamiya Overseas Employment Promoters collects, uses and protects the information you share through this website.",
   status: "placeholder",
   note: "Draft. Legal review required before launch.",
   updated: ph("[date of legal review]"),
@@ -48,12 +49,16 @@ export const privacy = {
     {
       heading: "How long we keep it",
       legalReview: true,
-      body: ["We keep enquiries for as long as needed to respond and for our records, then delete them. [Retention period to be confirmed.]"],
+      body: [
+        "We keep enquiries for as long as needed to respond and for our records, then delete them. [Retention period to be confirmed.]",
+      ],
     },
     {
       heading: "Your choices",
       legalReview: true,
-      body: ["You can ask us to see, correct or delete the information we hold about you. Contact us and we will respond within a reasonable time."],
+      body: [
+        "You can ask us to see, correct or delete the information we hold about you. Contact us and we will respond within a reasonable time.",
+      ],
     },
   ],
 } as const;
