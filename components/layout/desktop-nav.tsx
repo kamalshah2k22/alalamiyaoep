@@ -23,7 +23,11 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
             <Dropdown key={item.href} item={item} active={isActive(pathname, item.href)} pathname={pathname} />
           ) : (
             <li key={item.href}>
-              <Link href={item.href} className={linkCls} aria-current={isActive(pathname, item.href) ? "page" : undefined}>
+              <Link
+                href={item.href}
+                className={linkCls}
+                aria-current={isActive(pathname, item.href) ? "page" : undefined}
+              >
                 {item.label}
               </Link>
             </li>
@@ -41,6 +45,9 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
 function Dropdown({ item, active, pathname }: { item: NavItem; active: boolean; pathname: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLLIElement>(null);
+  // Set when hover opened the menu, so the click that usually follows a hover
+  // keeps it open instead of toggling it shut.
+  const openedByHover = useRef(false);
   const menuId = `menu-${item.href.replace(/\W/g, "")}`;
 
   // Close whenever the route changes.
@@ -73,13 +80,24 @@ function Dropdown({ item, active, pathname }: { item: NavItem; active: boolean; 
     <li
       ref={ref}
       className="relative flex items-center"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onMouseEnter={() => {
+        if (!open) openedByHover.current = true;
+        setOpen(true);
+      }}
+      onMouseLeave={() => {
+        openedByHover.current = false;
+        setOpen(false);
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
       }}
     >
-      <Link href={item.href} className={`${linkCls} pe-1`} aria-current={pathname === item.href ? "page" : undefined} data-active={active || undefined}>
+      <Link
+        href={item.href}
+        className={`${linkCls} pe-1`}
+        aria-current={pathname === item.href ? "page" : undefined}
+        data-active={active || undefined}
+      >
         <span className={active ? "text-primary" : undefined}>{item.label}</span>
       </Link>
       <button
@@ -88,15 +106,20 @@ function Dropdown({ item, active, pathname }: { item: NavItem; active: boolean; 
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={`${item.label} submenu`}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          if (openedByHover.current) {
+            openedByHover.current = false;
+            return;
+          }
+          setOpen((o) => !o);
+        }}
       >
-        <ChevronDown className={`size-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+        <ChevronDown
+          className={`size-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          aria-hidden="true"
+        />
       </button>
-      <div
-        id={menuId}
-        hidden={!open}
-        className="absolute start-0 top-full z-50 w-[22rem] pt-2"
-      >
+      <div id={menuId} hidden={!open} className="absolute start-0 top-full z-50 w-[22rem] pt-2">
         <ul className="rounded-2xl border border-border bg-surface p-2 shadow-[0_18px_48px_-16px_rgb(0_0_0/0.25)]">
           {item.children!.map((child) => (
             <li key={child.href}>
