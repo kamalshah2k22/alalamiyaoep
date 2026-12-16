@@ -1,0 +1,17 @@
+{
+  "version": "0.2",
+  "language": "en-GB",
+  "import": ["@cspell/dict-en-gb/cspell-ext.json"],
+  "ignorePaths": ["node_modules", ".next", "package-lock.json"],
+  "ignoreRegExpList": ["/\\b[a-z]+-[a-z-]+\\b/g", "/https?:\\/\\/\\S+/g", "/className=\"[^\"]*\"/g", "/#[0-9a-fA-F]{3,8}\\b/g"],
+  "words": [
+    "Alamiya", "Alalamiya", "Almiyah", "Markaz", "Margalla", "Islamabad", "Rawalpindi", "BE&OE", "BEOE", "OEP", "OEPs",
+    "CNIC", "CNICs", "Wakrah", "Dammam", "Jeddah", "Riyadh", "Doha", "Sharjah", "emirate", "emirates", "Urdu",
+    "Bilal", "Shah", "shahbrothersss", "HVAC", "PPE", "GCC", "Resend", "Supabase", "Vercel", "Lighthouse",
+    "lucide", "zod", "tsx", "cspell", "nodemailer", "honeypot", "Plus", "Jakarta", "Turbopack", "prerender",
+    "prerendered", "opengraph", "favicon", "noopener", "noreferrer", "autoplay", "dedupe", "Qattar", "Employement",
+    "recruitmenet", "facilties", "artisitic", "bulldozzar", "shawwal", "fileds", "Protectorate", "keyof", "lucide-react",
+    "Promotor", "promotors", "Mentor", "dvh", "rtl", "ltr", "Wakra", "BCP", "MIG", "TIG", "Upstash", "uuid", "jsonb", "timestamptz",
+    "pathname", "Codemod", "codemods", "Neue", "Avif", "webp", "avif", "wa"
+  ]
+}

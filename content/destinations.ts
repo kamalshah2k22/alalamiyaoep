@@ -1,0 +1,74 @@
+/**
+ * Destination countries. Sector notes are general and editorial: they describe
+ * where overseas workers are commonly employed in each country, not the agency's
+ * own clients. Do not add countries the agency does not recruit for.
+ *
+ * `map` positions are percentages on the schematic map in components/sections/destinations-map.tsx.
+ */
+export const destinations = [
+  {
+    slug: "saudi-arabia",
+    name: "Saudi Arabia",
+    shortName: "Saudi Arabia",
+    status: "verified",
+    cities: ["Riyadh", "Jeddah", "Dammam"],
+    map: { x: 30, y: 58 },
+    overview:
+      "Saudi Arabia is the largest employer of overseas workers in the Gulf. Large construction, infrastructure and industrial programmes run across the country.",
+    sectors: ["Building and infrastructure construction", "Industrial and plant maintenance", "Transport and logistics", "Facilities and building services"],
+    goodToKnow: [
+      "Work visas are issued against an employer's approved demand.",
+      "A medical examination at an approved centre is part of the process.",
+      "Summer temperatures are very high, so site safety rules on heat matter.",
+    ],
+  },
+  {
+    slug: "uae",
+    name: "United Arab Emirates",
+    shortName: "UAE",
+    status: "verified",
+    cities: ["Dubai", "Abu Dhabi", "Sharjah"],
+    map: { x: 68, y: 56 },
+    overview:
+      "The UAE has a large and varied labour market, with steady demand for building services, maintenance and technical trades.",
+    sectors: ["Building construction and fit-out", "AC and building maintenance", "Facilities management", "Transport and logistics"],
+    goodToKnow: [
+      "Each emirate has its own authorities, but the visa process is national.",
+      "Employers often look for maintenance and fit-out experience.",
+      "Work permits are tied to a named employer.",
+    ],
+  },
+  {
+    slug: "qatar",
+    name: "Qatar",
+    shortName: "Qatar",
+    status: "verified",
+    cities: ["Doha", "Al Wakrah"],
+    map: { x: 55, y: 46 },
+    overview:
+      "Qatar has a compact labour market centred on Doha, with work in construction, building services and maintenance.",
+    sectors: ["Construction and infrastructure", "Building services and maintenance", "Hospitality support services"],
+    goodToKnow: [
+      "Employment contracts are registered with the national authorities.",
+      "Medical and biometric checks are part of the visa process.",
+      "Rules on working in summer heat apply to outdoor work.",
+    ],
+  },
+  {
+    slug: "kuwait",
+    name: "Kuwait",
+    shortName: "Kuwait",
+    status: "placeholder",
+    note: "Confirm the agency actively recruits for Kuwait. Remove this entry if not.",
+    cities: ["Kuwait City"],
+    map: { x: 42, y: 20 },
+    overview:
+      "Kuwait employs overseas workers across construction, oil sector support services and building maintenance.",
+    sectors: ["Construction", "Oil and gas support services", "Building maintenance"],
+    goodToKnow: [
+      "Work visas are issued against a sponsoring employer.",
+      "A medical examination is part of the process.",
+      "Outdoor work follows national summer working hour rules.",
+    ],
+  },
+] as const;

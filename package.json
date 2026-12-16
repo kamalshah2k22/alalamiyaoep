@@ -1,0 +1,47 @@
+{
+  "name": "alalamiyaoep",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "tsx scripts/check-placeholders.ts",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "check:placeholders": "tsx scripts/check-placeholders.ts",
+    "check:contrast": "tsx scripts/check-contrast.ts",
+    "check:spelling": "cspell --no-progress \"content/**/*.ts\" \"app/**/*.tsx\" \"components/**/*.tsx\" \"docs/**/*.md\" \"*.md\"",
+    "check:redirects": "tsx scripts/check-redirects.ts",
+    "check": "npm run typecheck && npm run lint && npm run check:contrast && npm run check:spelling && npm run check:placeholders"
+  },
+  "dependencies": {
+    "lucide-react": "^1.93.0",
+    "next": "16.5.2",
+    "nodemailer": "^10.6.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cspell/dict-en-gb": "^5.0.41",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "cspell": "^9.8.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.2",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
