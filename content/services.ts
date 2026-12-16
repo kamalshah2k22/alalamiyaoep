@@ -5,6 +5,7 @@
 export const services = [
   {
     slug: "construction-labour",
+    cta: "Request construction workers",
     title: "Construction labour and trades",
     icon: "construction",
     summary: "Skilled tradespeople and general labour for building and civil works.",
@@ -33,6 +34,7 @@ export const services = [
   },
   {
     slug: "heavy-equipment-operators",
+    cta: "Request operators",
     title: "Heavy equipment operators",
     icon: "truck",
     summary: "Experienced operators for earthmoving, lifting and site plant.",
@@ -54,6 +56,7 @@ export const services = [
   },
   {
     slug: "technical-staff",
+    cta: "Request technical staff",
     title: "Technical staff",
     icon: "zap",
     summary: "Electricians, welders, pipe fitters and maintenance technicians.",
@@ -75,6 +78,7 @@ export const services = [
   },
   {
     slug: "ac-hvac-technicians",
+    cta: "Request AC technicians",
     title: "Air conditioning and HVAC",
     icon: "fan",
     summary: "AC technicians and duct fitters for installation and maintenance.",
@@ -96,6 +100,7 @@ export const services = [
   },
   {
     slug: "labour-visa-support",
+    cta: "Discuss documentation support",
     title: "Labour visa and documentation support",
     icon: "file-check",
     summary: "Coordination of permission, medicals, visas and travel from Pakistan.",
@@ -116,6 +121,7 @@ export const services = [
   },
   {
     slug: "hr-consulting",
+    cta: "Discuss HR support",
     title: "HR consulting and selection",
     icon: "users",
     summary: "Help defining roles, selection criteria and recruitment plans.",

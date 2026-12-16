@@ -50,10 +50,7 @@ export const jobSeekerSchema = z.object({
 export const contactSchema = z.discriminatedUnion("kind", [employerSchema, jobSeekerSchema]);
 export type ContactPayload = z.infer<typeof contactSchema>;
 
-export const HONEYPOT_FIELD = "website";
-
-export const timelineOptions = ["Within 1 month", "1 to 3 months", "3 to 6 months", "More than 6 months", "Not sure yet"];
-export const experienceOptions = ["Less than 1 year", "1 to 2 years", "3 to 5 years", "6 to 10 years", "More than 10 years"];
+export { HONEYPOT_FIELD, timelineOptions, experienceOptions } from "./contact-constants";
 
 /** Reject anything that looks like a CNIC (13 digits) or a passport number in free text. */
 export function containsIdNumber(text: string): boolean {

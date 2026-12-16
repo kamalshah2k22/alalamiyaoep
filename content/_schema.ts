@@ -68,6 +68,7 @@ export const serviceSchema = z.object({
   icon: iconKeySchema,
   summary: z.string(),
   description: z.string(),
+  cta: z.string(),
   roles: z.array(z.string()).min(1),
   support: z.array(z.string()).min(1),
   relatedField: slugSchema.optional(),

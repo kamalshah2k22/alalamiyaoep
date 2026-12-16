@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cacheLife } from "next/cache";
 import { Mail, MapPin, Phone, ShieldAlert } from "lucide-react";
 import { getNavigation, getSite } from "@/lib/data";
 import { Container } from "@/components/ui/layout";
@@ -8,6 +9,7 @@ import { Logo } from "./logo";
 
 async function getYear() {
   "use cache";
+  cacheLife("days");
   return new Date().getFullYear();
 }
 

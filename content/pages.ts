@@ -256,6 +256,7 @@ export const pages = {
       },
     },
     storyTitle: "Our story",
+    storyHeading: "Recruitment that respects both sides",
     missionTitle: "Our mission",
     valuesTitle: "What we stand for",
     peopleTitle: "Who you will speak to",

@@ -110,7 +110,7 @@ export const about = {
       { id: "respect", title: "Respect", icon: "heart", text: "Every worker is treated with dignity, whatever the role." },
       { id: "reliability", title: "Reliability", icon: "target", text: "We do what we say, and we tell you early if something changes." },
     ],
-  },
+  } as const,
   compliance:
     "We recruit under our OEP licence and follow the procedures of the Bureau of Emigration & Overseas Employment. We do not issue visas or permissions ourselves. Those are granted by the relevant government authorities.",
 };
