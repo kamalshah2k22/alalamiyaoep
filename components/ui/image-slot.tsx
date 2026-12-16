@@ -36,7 +36,7 @@ export function ImageSlot({
     >
       <Pattern variant={variant} />
       {showPlaceholderMarkers ? (
-        <span className="absolute start-3 bottom-3 max-w-[85%] rounded-md bg-surface/90 px-2.5 py-1.5 text-xs leading-snug text-muted shadow-card">
+        <span className="absolute start-3 top-3 max-w-[85%] rounded-md bg-surface/90 px-2.5 py-1.5 text-xs leading-snug text-muted shadow-card">
           <span className="font-semibold text-accent-text">Image placeholder.</span> {image.brief}
         </span>
       ) : null}

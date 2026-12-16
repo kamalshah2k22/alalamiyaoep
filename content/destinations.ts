@@ -12,7 +12,7 @@ export const destinations = [
     shortName: "Saudi Arabia",
     status: "verified",
     cities: ["Riyadh", "Jeddah", "Dammam"],
-    map: { x: 30, y: 58 },
+    map: { x: 14, y: 62 },
     overview:
       "Saudi Arabia is the largest employer of overseas workers in the Gulf. Large construction, infrastructure and industrial programmes run across the country.",
     sectors: ["Building and infrastructure construction", "Industrial and plant maintenance", "Transport and logistics", "Facilities and building services"],
@@ -28,7 +28,7 @@ export const destinations = [
     shortName: "UAE",
     status: "verified",
     cities: ["Dubai", "Abu Dhabi", "Sharjah"],
-    map: { x: 68, y: 56 },
+    map: { x: 60, y: 68 },
     overview:
       "The UAE has a large and varied labour market, with steady demand for building services, maintenance and technical trades.",
     sectors: ["Building construction and fit-out", "AC and building maintenance", "Facilities management", "Transport and logistics"],
@@ -44,7 +44,7 @@ export const destinations = [
     shortName: "Qatar",
     status: "verified",
     cities: ["Doha", "Al Wakrah"],
-    map: { x: 55, y: 46 },
+    map: { x: 41, y: 44 },
     overview:
       "Qatar has a compact labour market centred on Doha, with work in construction, building services and maintenance.",
     sectors: ["Construction and infrastructure", "Building services and maintenance", "Hospitality support services"],
@@ -61,7 +61,7 @@ export const destinations = [
     status: "placeholder",
     note: "Confirm the agency actively recruits for Kuwait. Remove this entry if not.",
     cities: ["Kuwait City"],
-    map: { x: 42, y: 20 },
+    map: { x: 24, y: 16 },
     overview:
       "Kuwait employs overseas workers across construction, oil sector support services and building maintenance.",
     sectors: ["Construction", "Oil and gas support services", "Building maintenance"],

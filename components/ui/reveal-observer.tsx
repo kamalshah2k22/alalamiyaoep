@@ -14,11 +14,11 @@ export function RevealObserver() {
 
   useEffect(() => {
     const root = document.documentElement;
-    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-revealed)"));
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-revealed])"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduce || !("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("is-revealed"));
+      els.forEach((el) => el.setAttribute("data-revealed", ""));
       return;
     }
 
@@ -26,7 +26,7 @@ export function RevealObserver() {
       const vh = window.innerHeight;
       for (const el of els) {
         const r = el.getBoundingClientRect();
-        if (r.top < vh && r.bottom > 0) el.classList.add("is-revealed");
+        if (r.top < vh && r.bottom > 0) el.setAttribute("data-revealed", "");
       }
       root.classList.add("reveal-ready");
     }
@@ -35,7 +35,7 @@ export function RevealObserver() {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
+            entry.target.setAttribute("data-revealed", "");
             io.unobserve(entry.target);
           }
         }
@@ -43,7 +43,7 @@ export function RevealObserver() {
       { rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
     );
     els.forEach((el) => {
-      if (!el.classList.contains("is-revealed")) io.observe(el);
+      if (!el.hasAttribute("data-revealed")) io.observe(el);
     });
     return () => io.disconnect();
   }, [pathname]);

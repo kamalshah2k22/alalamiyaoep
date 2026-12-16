@@ -182,7 +182,7 @@
 
 /* Reveal on scroll. Content stays visible until the observer has mounted
    (html.reveal-ready), so nothing is hidden if JavaScript fails. */
-.reveal-ready [data-reveal]:not([data-reveal="line"]):not(.is-revealed) {
+.reveal-ready [data-reveal]:not([data-reveal="line"]):not([data-revealed]) {
   opacity: 0;
   transform: translateY(12px);
 }
@@ -196,7 +196,7 @@
   transform-origin: top;
   transition: transform 1400ms cubic-bezier(0.4, 0, 0.2, 1);
 }
-.reveal-ready [data-reveal="line"]:not(.is-revealed) {
+.reveal-ready [data-reveal="line"]:not([data-revealed]) {
   transform: scaleY(0);
 }
 
@@ -209,7 +209,7 @@
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
-  .reveal-ready [data-reveal]:not(.is-revealed) {
+  .reveal-ready [data-reveal]:not([data-revealed]) {
     opacity: 1 !important;
     transform: none !important;
   }

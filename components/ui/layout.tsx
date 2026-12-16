@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 
-export function cx(...parts: (string | false | null | undefined)[]) {
-  return parts.filter(Boolean).join(" ");
-}
+import { cx } from "@/lib/cx";
+export { cx };
 
 export function Container({ children, className, narrow = false }: { children: ReactNode; className?: string; narrow?: boolean }) {
   return (
@@ -104,7 +103,7 @@ export function Card({
       className={cx(
         "relative rounded-2xl border border-border bg-surface p-6 shadow-card md:p-7",
         interactive &&
-          "transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 focus-within:border-primary/60",
+          "transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-primary has-[a:focus-visible]:outline-solid",
         className,
       )}
     >
