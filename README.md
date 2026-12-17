@@ -61,7 +61,8 @@ Lists and sections use `status: "placeholder"`, which becomes `status: "verified
 
 - `npm run check:placeholders` lists everything still open.
 - In development and preview, placeholders show a dotted outline so reviewers can spot them.
-- Production builds on Vercel fail while any placeholder remains. Set `STRICT_PLACEHOLDERS=false` only for a deliberate exception.
+- While any placeholder remains, the site is a **review copy**: markers are shown and search engines are kept out (`noindex` and a blocking `robots.txt`), even on a production deployment.
+- Once a custom domain (such as alalamiyaoep.com) is attached in Vercel, production builds **fail** while any placeholder remains, so an unfinished site cannot go live. Set `STRICT_PLACEHOLDERS=false` only for a deliberate exception.
 
 ### Writing style
 

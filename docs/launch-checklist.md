@@ -13,7 +13,9 @@ Work through this in order. Nothing here has been done yet: the site has not bee
 ## 2. Repository
 
 - [ ] Owner approves the `rebuild` branch.
-- [ ] Create the GitHub repository (private), push, and merge `rebuild` into `main`.
+- [x] GitHub repository created (github.com/kamalshah2k22/alalamiyaoep) and `rebuild` pushed.
+- [ ] Decide whether the repository should stay public. Nothing secret is in it (keys live only in Vercel), but a private repository keeps drafts and internal notes out of view.
+- [ ] Merge `rebuild` into `main`, and set `main` as the production branch in Vercel (Settings > Git).
 - [ ] Protect `main`: require a pull request before merging.
 
 ## 3. Vercel project
@@ -42,6 +44,8 @@ Work through this in order. Nothing here has been done yet: the site has not bee
 - [ ] On a preview deployment with the provider set, send one test from each form and confirm both arrive, and that replying goes to the sender (when they gave an email address).
 
 ## 5. Domain and DNS
+
+- [ ] **Resolve every placeholder first.** Once a custom domain is attached, production builds fail while any placeholder remains. Until then, the `*.vercel.app` address is a review copy, hidden from search engines.
 
 - [ ] Add `alalamiyaoep.com` and `www.alalamiyaoep.com` in Vercel (Project Settings > Domains). Choose one as primary; the other redirects to it.
 - [ ] Update DNS at the registrar as Vercel instructs (A record for the apex, CNAME for www).

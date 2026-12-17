@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, MessageCircle, Phone, TriangleAlert } from "lucide-react";
 import { getDestinations, getFields, getPageContent, getSite } from "@/lib/data";
-import { deployEnv } from "@/lib/env";
+import { isLaunched } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
 import { experienceOptions, timelineOptions } from "@/lib/contact-constants";
 import { deliveryMode } from "@/lib/mail";
@@ -34,7 +34,7 @@ export default async function ContactPage() {
     experience: experienceOptions,
     privacyNote: page.privacyNote,
   };
-  const showDeliveryBanner = deliveryMode() === "log" && deployEnv !== "production";
+  const showDeliveryBanner = deliveryMode() === "log" && !isLaunched;
 
   return (
     <>

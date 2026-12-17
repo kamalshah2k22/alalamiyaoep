@@ -2,7 +2,7 @@
 
 Everything below is a placeholder or a draft on the site today. Nothing here was made up as fact: where a real figure is needed, the site shows a clear marker such as "[to be provided]" or leaves the item out.
 
-`npm run check:placeholders` lists every open item with its file and note (36 at the time of writing). Production builds on Vercel fail while any remain, so none can go live by accident.
+`npm run check:placeholders` lists every open item with its file and note (36 at the time of writing). Until they are all resolved the site runs as a review copy (markers shown, hidden from search engines). Once the real domain is attached in Vercel, builds fail while any remain, so none can go live by accident.
 
 To resolve an item, edit the value in the content file and change `ph(...)` to `ok(...)`. For a section, change `status: "placeholder"` to `status: "verified"`.
 

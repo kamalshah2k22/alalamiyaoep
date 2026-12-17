@@ -23,7 +23,7 @@ Next.js 16.5 (App Router, Cache Components, Turbopack), React 19, TypeScript (st
 ## Key decisions
 
 - **Content lives in typed files** (`content/*.ts`), validated with zod when the site builds. There is no CMS. `lib/data` is an async layer, so a CMS or database can replace the files later without changing pages.
-- **Placeholders are explicit.** Unknown facts use `ph(value, note)`. They show dotted markers in development and preview, and production builds on Vercel fail while any remain. Nothing was invented: licence details, years in business, worker counts, client names, salaries, fees, success rates and testimonials are absent or marked.
+- **Placeholders are explicit.** Unknown facts use `ph(value, note)`. While any remain, every deployment is a review copy: markers are shown and search engines are kept out. Once a custom domain is attached in Vercel, production builds fail while any remain. Nothing was invented: licence details, years in business, worker counts, client names, salaries, fees, success rates and testimonials are absent or marked.
 - **Two audiences, two paths.** `/employers/*` for Gulf employers and `/job-seekers/*` for Pakistani workers, with separate calls to action and contact forms.
 - **Privacy by default.** No analytics, cookies or third-party scripts. Forms do not collect CNIC or passport numbers (the API also rejects messages that contain them), and there are no file uploads. Spam protection is a honeypot field plus rate limiting.
 - **Fraud awareness is built in.** A stay-safe page, a fraud panel on job seeker pages, and the licence block with an official verification link on every page.

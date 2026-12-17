@@ -3,6 +3,7 @@ import { HONEYPOT_FIELD, contactSchema, containsIdNumber } from "@/lib/contact-s
 import { deliverContact, deliveryMode } from "@/lib/mail";
 import { rateLimit } from "@/lib/rate-limit";
 import { saveLead } from "@/lib/data/leads";
+import { isLaunched } from "@/lib/env";
 
 const MAX_BYTES = 16 * 1024;
 
@@ -66,7 +67,9 @@ export async function POST(request: Request) {
     );
   }
 
-  if (deliveryMode() === "log" && process.env.VERCEL_ENV === "production") {
+  // On the launched site a lead must never be silently logged only. Review
+  // copies (placeholders still in place) may log, so reviewers can test the form.
+  if (deliveryMode() === "log" && isLaunched) {
     console.error("[contact] EMAIL_PROVIDER is not configured in production.");
     return json({ error: "Our form is temporarily unavailable. Please call or WhatsApp us instead." }, 503);
   }

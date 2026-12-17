@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { deployEnv, siteUrl } from "@/lib/env";
+import { isLaunched, siteUrl } from "@/lib/env";
 
 export default function robots(): MetadataRoute.Robots {
-  // Keep preview deployments out of search results.
-  if (deployEnv !== "production") {
+  // Keep previews and review copies (placeholders still in place) out of search results.
+  if (!isLaunched) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {

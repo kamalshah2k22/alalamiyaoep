@@ -8,7 +8,7 @@ import { RevealObserver } from "@/components/ui/reveal-observer";
 import { themeInitScript } from "@/components/ui/theme-toggle";
 import { JsonLd, organizationJsonLd } from "@/lib/seo";
 import { getLicence, getSite } from "@/lib/data";
-import { siteUrl } from "@/lib/env";
+import { isLaunched, siteUrl } from "@/lib/env";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const jakarta = Plus_Jakarta_Sans({
@@ -34,6 +34,8 @@ export const metadata: Metadata = {
     locale: "en_GB",
   },
   twitter: { card: "summary_large_image" },
+  // Previews and review copies must not be indexed, whatever robots.txt says.
+  ...(isLaunched ? {} : { robots: { index: false, follow: false } }),
 };
 
 export const viewport: Viewport = {

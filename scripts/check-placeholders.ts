@@ -4,13 +4,17 @@
  *   npm run check:placeholders            report only, always exits 0
  *   STRICT_PLACEHOLDERS=true ...          exits 1 if any placeholder remains
  *
- * Strict mode also turns on automatically for Vercel production builds
- * (VERCEL_ENV=production) unless STRICT_PLACEHOLDERS=false is set explicitly.
+ * Strict mode also turns on automatically for a Vercel production build once
+ * the project has a custom domain (the real launch), unless
+ * STRICT_PLACEHOLDERS=false is set explicitly. While production is only on a
+ * *.vercel.app address, the build is a review copy: it is allowed, shows
+ * placeholder markers and is kept out of search engines (see lib/env.ts).
  * It runs before every `npm run build` (see "prebuild" in package.json).
  */
 import { readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
+import { findPlaceholders } from "../lib/placeholders";
 
 type Found = { file: string; key: string; preview: string; note?: string };
 
@@ -22,36 +26,24 @@ function preview(v: unknown): string {
   return s.length > 70 ? `${s.slice(0, 67)}...` : s;
 }
 
-function walk(node: unknown, path: string, file: string, out: Found[]) {
-  if (Array.isArray(node)) {
-    node.forEach((item, i) => walk(item, `${path}[${i}]`, file, out));
-    return;
-  }
-  if (node && typeof node === "object") {
-    const obj = node as Record<string, unknown>;
-    if (obj.status === "placeholder") {
-      const shown = "value" in obj ? obj.value : (obj.title ?? obj.name ?? obj.intro ?? "(section)");
-      out.push({ file, key: path, preview: preview(shown), note: typeof obj.note === "string" ? obj.note : undefined });
-    }
-    for (const [k, v] of Object.entries(obj)) {
-      if (k === "value" && obj.status) continue; // do not descend into a placeholder's own value
-      walk(v, path ? `${path}.${k}` : k, file, out);
-    }
-  }
-}
-
 async function main() {
   const files = readdirSync(contentDir).filter((f) => f.endsWith(".ts") && !f.startsWith("_"));
   const found: Found[] = [];
   for (const f of files) {
     const mod = (await import(pathToFileURL(join(contentDir, f)).href)) as Record<string, unknown>;
     for (const [exportName, value] of Object.entries(mod)) {
-      walk(value, exportName, relative(process.cwd(), join(contentDir, f)).replace(/\\/g, "/"), found);
+      const file = relative(process.cwd(), join(contentDir, f)).replace(/\\/g, "/");
+      for (const p of findPlaceholders(value, exportName))
+        found.push({ file, key: p.key, preview: preview(p.shown), note: p.note });
     }
   }
 
   const flag = process.env.STRICT_PLACEHOLDERS;
-  const strict = flag === "true" || (flag !== "false" && process.env.VERCEL_ENV === "production");
+  // VERCEL_PROJECT_PRODUCTION_URL is the custom domain once one is attached,
+  // otherwise the *.vercel.app address. If it is missing, assume the real launch.
+  const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "";
+  const launchBuild = process.env.VERCEL_ENV === "production" && !productionHost.endsWith(".vercel.app");
+  const strict = flag === "true" || (flag !== "false" && launchBuild);
 
   if (found.length === 0) {
     console.log("check:placeholders: no placeholders remain.");
@@ -67,6 +59,12 @@ async function main() {
     console.log(`  - ${item.key}: ${item.preview}${item.note ? `\n      note: ${item.note}` : ""}`);
   }
   console.log(`\n${found.length} placeholder(s) found.`);
+
+  if (!strict && process.env.VERCEL_ENV === "production") {
+    console.log(
+      `\nReview build: production is on ${productionHost}, so placeholders are allowed. The site will show placeholder markers and be kept out of search engines. Builds become strict once a custom domain is attached.`,
+    );
+  }
 
   if (strict) {
     console.error("\nSTRICT_PLACEHOLDERS is on: refusing to continue while placeholders remain.");
