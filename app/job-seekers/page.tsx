@@ -78,7 +78,7 @@ export default async function JobSeekersPage() {
         </Container>
       </Section>
 
-      <Section labelledBy="commit-title">
+      <Section tone="ink" labelledBy="commit-title">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">

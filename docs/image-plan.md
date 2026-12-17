@@ -1,46 +1,63 @@
 # Image plan
 
-No photographs are on the site yet. Every image position shows a calm designed fallback, a tinted panel with a line pattern, until a real image is supplied. In development and preview the fallback also shows the brief, so reviewers can see what belongs there.
+Every image position now has a photograph. They are **temporary stock photos**, chosen to fit each section, so the site looks finished while the agency's own photography is arranged. Replace them over time, starting with the hero images. Real photos of your own office, team and workers (with consent) build far more trust than stock.
 
-## Rules for every image
+## Current photos: source and licence
 
-- **Real and licensed.** Use the agency's own photographs, or stock with a licence that covers commercial web use. Record the source and licence in the table below.
-- **No real candidates or workers without written consent.** Do not show anyone as a "placed worker" unless they have agreed in writing.
+All current photos are **CC0 (public domain dedication)**. They may be used commercially, with no attribution required. Each file's source page is recorded in [`public/images/credits.json`](../public/images/credits.json). They came from rawpixel's public domain collection and StockSnap, found through Openverse.
+
+Things to keep in mind with stock photos:
+
+- CC0 covers copyright only. The people shown have not endorsed Al Alamiya, so never caption a stock photo as "our worker", "our client" or "a placement".
+- Some photos were taken outside the Gulf. They illustrate the type of work, not a specific project.
+
+| Where it appears                               | File                                            | What it shows                                                     |
+| ---------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------- |
+| Home, hero                                     | `images/home-hero.jpg`                          | Workers pouring concrete on a high-rise site beneath tower cranes |
+| Employers overview, hero                       | `images/employers-hero.jpg`                     | Orange tower crane against a blue sky                             |
+| Job seekers overview, hero                     | `images/job-seekers-hero.jpg`                   | Worker in a blue hard hat and high-visibility vest on a rooftop   |
+| About, hero                                    | `images/about-hero.jpg`                         | Faisal Mosque, Islamabad, at sunset                               |
+| Services and home: construction labour         | `images/services/construction-labour.jpg`       | Two workers cutting timber on a site, from above                  |
+| Services and home: heavy equipment             | `images/services/heavy-equipment-operators.jpg` | Excavator loading an articulated dump truck                       |
+| Services and home: technical staff             | `images/services/technical-staff.jpg`           | Technician at an electrical cabinet                               |
+| Services and home: AC and HVAC                 | `images/services/ac-hvac-technicians.jpg`       | Outdoor air conditioning units beside a building                  |
+| Services and home: visa and documentation      | `images/services/labour-visa-support.jpg`       | Pen on a printed document                                         |
+| Services and home: HR consulting               | `images/services/hr-consulting.jpg`             | Two professionals in a meeting                                    |
+| Field: construction trades                     | `images/fields/construction-trades.jpg`         | Tradesperson with a hammer on a work belt                         |
+| Field: heavy equipment                         | `images/fields/heavy-equipment.jpg`             | Tracked excavators on an earthworks site                          |
+| Field: electrical and mechanical               | `images/fields/electrical-mechanical.jpg`       | Welder at work in a workshop                                      |
+| Field: AC and HVAC                             | `images/fields/ac-hvac.jpg`                     | Outdoor air conditioning units                                    |
+| Field: drivers and mechanics                   | `images/fields/drivers-mechanics.jpg`           | Mechanic inspecting a vehicle engine                              |
+| Field: general labour                          | `images/fields/general-labour.jpg`              | Workers fixing steel reinforcement on a concrete deck             |
+| Destinations: Saudi Arabia                     | `images/destinations/saudi-arabia.jpg`          | Riyadh rooftops                                                   |
+| Destinations: UAE                              | `images/destinations/uae.jpg`                   | Dubai skyline with the Burj Khalifa                               |
+| Destinations: Qatar                            | `images/destinations/qatar.jpg`                 | Doha skyline across the bay                                       |
+| Destinations: Kuwait                           | `images/destinations/kuwait.jpg`                | Kuwait Towers                                                     |
+| Closing call to action (all pages), decorative | `images/bands/cta-cranes.jpg`                   | Cranes at sunset, under a dark overlay                            |
+
+The source files available without an account are about 1000px wide. They are sharp at the sizes used, but full-width use would look soft. That is why heroes use a half-width photo panel.
+
+## Recommended replacements, in order
+
+1. **About hero:** a photo of your own office or team in Islamabad.
+2. **Job seekers hero:** a real trade test or briefing at your office (with written consent from everyone shown).
+3. **Home hero:** your own site or trade-test photography, if you have it.
+4. **Service and field photos:** from your own trade tests and briefings, where available.
+
+## Rules for every new image
+
+- **Real and licensed.** Your own photographs, or stock with a licence that covers commercial web use. Record the source and licence in `public/images/credits.json`.
+- **No real candidates or workers without written consent.** Do not present anyone as a placed worker unless they have agreed in writing.
 - **No identifiable documents.** No passports, CNICs, visas or contracts where text can be read.
 - **Safe working conditions.** Hard hats, vests, gloves and eye protection where the task needs them.
 - **No client logos or branded sites** without the client's written permission.
-- Supply at least 1600px on the long edge. Next.js serves AVIF and WebP at the right size automatically.
+- At least 1600px on the long edge. Next.js serves AVIF and WebP at the right size automatically.
 
-## How to add an image
+## How to replace an image
 
-1. Put the file in `public/images/`, for example `public/images/home-hero.jpg`.
-2. In the content file listed below, set `src` to the path: `src: "/images/home-hero.jpg"`.
-3. Check the `alt` text still describes what is actually in the photo, and update it if not.
-
-## Image slots
-
-Status for all slots: **not supplied**. Source and licence: **to be recorded**.
-
-| Page                                    | Content file and key                            | Shape                            | Brief                                                                                      | Alt text (update to match the real photo)                                                   |
-| --------------------------------------- | ----------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| Home, hero                              | `content/pages.ts` home.hero.image              | 5:4 mobile, 16:11 desktop        | Wide, calm site scene: workers in PPE, structure or cranes, soft light                     | Construction workers in safety gear on a large building site at dusk                        |
-| Employers overview, hero                | `content/pages.ts` employers.hero.image         | 4:3                              | Supervisor or engineer on a site, professional and calm                                    | Site engineer and foreman reviewing drawings beside a building under construction           |
-| Job seekers overview, hero              | `content/pages.ts` jobSeekers.hero.image        | 4:3                              | Dignified portrait of a worker in PPE on site, not identifiable as a real placed candidate | Technician in a hard hat smiling on a construction site                                     |
-| About, hero                             | `content/pages.ts` about.hero.image             | 4:3                              | Islamabad city view, daylight, no people                                                   | Islamabad skyline with the Margalla Hills in the background                                 |
-| Services: construction labour           | `content/services.ts` construction-labour       | 4:3 (also home industries, 16:9) | Construction site with workers in full PPE                                                 | Construction workers in hard hats and high-visibility vests working on a concrete structure |
-| Services: heavy equipment operators     | `content/services.ts` heavy-equipment-operators | 4:3                              | Heavy equipment in operation, operator visible in PPE                                      | Excavator operator at the controls of a tracked excavator on an earthworks site             |
-| Services: technical staff               | `content/services.ts` technical-staff           | 4:3                              | Technician at work on electrical or mechanical equipment                                   | Electrician wearing safety glasses and gloves testing a distribution board                  |
-| Services: AC and HVAC                   | `content/services.ts` ac-hvac-technicians       | 4:3                              | AC or HVAC technician working on equipment                                                 | HVAC technician servicing a rooftop air conditioning unit                                   |
-| Services: labour visa and documentation | `content/services.ts` labour-visa-support       | 4:3                              | Office documentation work, no identifiable personal documents visible                      | Recruitment officer reviewing a document file at an office desk                             |
-| Services: HR consulting                 | `content/services.ts` hr-consulting             | 4:3 (also home industries, 16:9) | Meeting or interview setting, professional and calm                                        | Two professionals discussing a recruitment plan at a meeting table                          |
-| Field: construction trades              | `content/fields.ts` construction-trades         | 16:9 card, 4:3 page hero         | Tradesperson at work on a construction site, full PPE                                      | Mason in a hard hat laying concrete blocks on a building site                               |
-| Field: heavy equipment                  | `content/fields.ts` heavy-equipment             | 16:9 card, 4:3 page hero         | Heavy plant with operator, safe working conditions                                         | Operator climbing into the cab of a wheel loader on a construction site                     |
-| Field: electrical and mechanical        | `content/fields.ts` electrical-mechanical       | 16:9 card, 4:3 page hero         | Welder or electrician at work, full PPE                                                    | Welder in a protective helmet and gloves welding a steel joint                              |
-| Field: AC and HVAC                      | `content/fields.ts` ac-hvac                     | 16:9 card, 4:3 page hero         | AC technician working on an outdoor unit                                                   | Technician checking pressure gauges on an air conditioning unit                             |
-| Field: drivers and mechanics            | `content/fields.ts` drivers-mechanics           | 16:9 card, 4:3 page hero         | Fleet workshop or heavy vehicle, worker in PPE                                             | Mechanic in overalls inspecting the engine of a truck in a workshop                         |
-| Field: general labour                   | `content/fields.ts` general-labour              | 16:9 card, 4:3 page hero         | General site work, team in full PPE                                                        | Site labourers in hard hats and vests moving materials on a construction site               |
-
-Images are cropped to the shape with `object-cover`, so keep the subject near the centre.
+1. Save the new file over the old one in `public/images/` (same name), or add a new file and update `src` in the content file (`content/pages.ts`, `content/services.ts`, `content/fields.ts` or `content/destinations.ts`).
+2. Update the `alt` text in the same content file so it describes what is actually in the new photo.
+3. Update `public/images/credits.json`.
 
 ## Other visual assets
 

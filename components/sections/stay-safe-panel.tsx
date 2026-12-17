@@ -8,7 +8,7 @@ export function StaySafePanel({ title, text, cta }: { title: string; text: strin
     <section aria-labelledby="stay-safe-title" className="py-10 md:py-14">
       <Container>
         <div
-          className="flex flex-col gap-6 rounded-3xl border border-s-4 border-border border-s-accent bg-surface p-7 shadow-card md:flex-row md:items-center md:gap-10 md:p-10"
+          className="flex flex-col gap-6 rounded-2xl border border-s-4 border-border border-s-accent bg-surface p-7 shadow-card md:flex-row md:items-center md:gap-10 md:p-10"
           data-reveal
           suppressHydrationWarning
         >

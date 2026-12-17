@@ -41,9 +41,10 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
 
 /**
  * Inner page header. Three layouts keep pages from feeling templated:
- * - "plain": text only, for utility pages
- * - "split": text beside an image
- * - "band": dark full-bleed band
+ * - "plain": text only, on a light panel, for utility pages
+ * - "split": dark panel with the photograph filling the right half of the
+ *   viewport on large screens (a banner above the text on small screens)
+ * - "band": dark full-bleed band with a line pattern
  */
 export function PageHero({
   eyebrow,
@@ -62,41 +63,46 @@ export function PageHero({
   variant?: "plain" | "split" | "band";
   children?: ReactNode;
 }) {
+  if (variant === "split" && image) {
+    return (
+      <div className="dark ink relative overflow-hidden bg-bg text-fg">
+        <div className="relative aspect-[16/9] sm:aspect-[16/7] lg:absolute lg:inset-y-0 lg:end-0 lg:aspect-auto lg:w-[46%]">
+          <ImageSlot image={image} priority sizes="(min-width: 1024px) 46vw, 100vw" className="absolute inset-0" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-linear-to-t from-bg via-bg/10 to-transparent lg:bg-linear-to-r lg:via-bg/25 rtl:lg:bg-linear-to-l"
+          />
+        </div>
+        <Container className="relative py-10 md:py-14 lg:flex lg:min-h-[480px] lg:items-center lg:py-20">
+          <div className="lg:w-[54%] lg:pe-12">
+            <Breadcrumbs items={crumbs} />
+            {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+            <h1 className="text-h1">{title}</h1>
+            {lead ? <div className="mt-5 text-lead text-muted measure">{lead}</div> : null}
+            {children ? <div className="mt-8">{children}</div> : null}
+          </div>
+        </Container>
+      </div>
+    );
+  }
+
   const onBand = variant === "band";
   return (
     <div
       className={cx(
         "relative overflow-hidden",
-        onBand ? "bg-band text-band-text" : "border-b border-border bg-surface-alt/60",
+        // The band uses the dark-section palette, so anything passed as children adapts.
+        onBand ? "dark ink bg-bg text-fg" : "border-b border-border bg-surface-alt/60",
       )}
     >
       {onBand ? <BandPattern /> : null}
-      <Container className={cx("relative", variant === "split" ? "py-12 md:py-16" : "py-12 md:py-20")}>
-        <div
-          className={onBand ? "[&_a]:text-band-muted [&_nav_span]:text-band-text [&_ol]:text-band-muted" : undefined}
-        >
-          <Breadcrumbs items={crumbs} />
-        </div>
-        <div className={cx(variant === "split" && image ? "grid items-center gap-10 lg:grid-cols-12" : "")}>
-          <div className={cx(variant === "split" && image ? "lg:col-span-6" : "max-w-[760px]")}>
-            {eyebrow ? <Eyebrow onBand={onBand}>{eyebrow}</Eyebrow> : null}
-            <h1 className="text-h1">{title}</h1>
-            {lead ? (
-              <div className={cx("mt-5 text-lead measure", onBand ? "text-band-muted" : "text-muted")}>{lead}</div>
-            ) : null}
-            {children ? <div className="mt-8">{children}</div> : null}
-          </div>
-          {variant === "split" && image ? (
-            <div className="lg:col-span-6">
-              <ImageSlot
-                image={image}
-                priority
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="aspect-[4/3] rounded-3xl"
-                variant="contour"
-              />
-            </div>
-          ) : null}
+      <Container className="relative py-12 md:py-20">
+        <Breadcrumbs items={crumbs} />
+        <div className="max-w-[760px]">
+          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+          <h1 className="text-h1">{title}</h1>
+          {lead ? <div className="mt-5 text-lead text-muted measure">{lead}</div> : null}
+          {children ? <div className="mt-8">{children}</div> : null}
         </div>
       </Container>
     </div>
@@ -104,5 +110,5 @@ export function PageHero({
 }
 
 function BandPattern() {
-  return <span aria-hidden="true" className="pattern inset-0 pattern-rings text-band-text/[0.06]" />;
+  return <span aria-hidden="true" className="pattern inset-0 pattern-rings text-fg/[0.06]" />;
 }

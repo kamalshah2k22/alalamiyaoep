@@ -104,6 +104,7 @@ export const destinationSchema = z.object({
   overview: z.string(),
   sectors: z.array(z.string()).min(1),
   goodToKnow: z.array(z.string()).min(1),
+  image: imageSlotSchema,
 });
 export type Destination = z.infer<typeof destinationSchema>;
 

@@ -66,7 +66,7 @@ export default async function AboutPage() {
         </Container>
       </Section>
 
-      <Section tone="alt" labelledBy="values-title">
+      <Section tone="ink" labelledBy="values-title">
         <Container>
           <SectionHeader id="values-title" title={page.valuesTitle} />
           <PhBlock status={about.values.status} note={about.values.note}>
@@ -97,7 +97,7 @@ export default async function AboutPage() {
                 {page.peopleTitle}
               </h2>
               {person.show ? (
-                <div className="mt-6 flex items-center gap-5 rounded-3xl border border-border bg-surface p-6">
+                <div className="mt-6 flex items-center gap-5 rounded-2xl border border-border bg-surface p-6">
                   <span
                     className="inline-flex size-20 shrink-0 items-center justify-center rounded-2xl bg-surface-alt text-muted"
                     title="Photo placeholder: supply a consented portrait"

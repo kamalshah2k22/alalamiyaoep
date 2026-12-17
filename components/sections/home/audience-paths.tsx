@@ -23,7 +23,7 @@ export async function AudiencePaths() {
               suppressHydrationWarning
               style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
               className={cx(
-                "relative flex flex-col overflow-hidden rounded-3xl border p-7 md:p-10",
+                "relative flex flex-col overflow-hidden rounded-2xl border p-7 md:p-10",
                 c.tone === "employer" ? "border-primary/20 bg-primary-soft" : "border-border bg-surface",
               )}
             >

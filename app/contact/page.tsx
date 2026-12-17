@@ -66,7 +66,7 @@ export default async function ContactPage() {
             </div>
 
             <aside className="space-y-6 lg:col-span-5" aria-label="Contact details">
-              <div className="rounded-3xl border border-border bg-surface p-6 md:p-7">
+              <div className="rounded-2xl border border-border bg-surface p-6 md:p-7">
                 <h2 className="text-h3">Call or message us</h2>
                 <ul className="mt-4 space-y-1">
                   {site.phones.map((p) => (

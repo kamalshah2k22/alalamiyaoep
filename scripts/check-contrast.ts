@@ -56,12 +56,14 @@ const extra: [string, string, number, string][] = [
 ];
 
 let failed = 0;
-for (const [theme, sel] of [
-  ["Light", ":root"],
-  ["Dark", ".dark"],
-] as const) {
-  const t = block(sel);
-  console.log(`\n${theme} theme`);
+const themes: [string, Record<string, string>][] = [
+  ["Light", block(":root")],
+  ["Dark", block(".dark")],
+  ["Dark section (ink), light theme", block(".ink")],
+  ["Dark section (ink), dark theme", { ...block(".ink"), ...block(".dark .ink") }],
+];
+for (const [theme, t] of themes) {
+  console.log(`\n${theme}`);
   for (const [fg, bg, min, purpose] of pairs) {
     if (!t[fg] || !t[bg]) {
       console.log(`  ?  ${fg} on ${bg}: token missing`);

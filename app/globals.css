@@ -53,6 +53,37 @@
   color-scheme: dark;
 }
 
+/* Dark sections ("ink"). Used with the `dark` class (class="dark ink") so the
+   dark: variant also applies inside. A deep green rather than the dark theme's
+   near-black, so these sections still stand apart when the whole site is dark. */
+.ink {
+  --bg: #0c2622;
+  --surface: #12322d;
+  --surface-alt: #0f2c28;
+  --text: #eef3f1;
+  --text-muted: #a9beb8;
+  --border: #23463f;
+  --border-strong: #5e827a;
+  --primary: #43c7ad;
+  --primary-hover: #6ad6c1;
+  --on-primary: #062019;
+  --primary-soft: #17413a;
+  --accent: #d8b25a;
+  --accent-text: #dcb860;
+  --danger: #f97066;
+  --danger-soft: #2a1513;
+  --band: #081c19;
+  --band-text: #eef3f1;
+  --band-muted: #a9beb8;
+  --shadow: 0 0 0 1px var(--border);
+  color-scheme: dark;
+}
+.dark .ink {
+  --bg: #0f221e;
+  --surface: #162d29;
+  --surface-alt: #132824;
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);

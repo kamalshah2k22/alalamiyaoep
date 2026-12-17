@@ -17,8 +17,8 @@ export const pages = {
       employerCta: "I am an employer",
       seekerCta: "I am looking for work",
       image: {
-        src: "",
-        alt: "Construction workers in safety gear on a large building site at dusk",
+        src: "/images/home-hero.jpg",
+        alt: "Construction workers in hard hats pouring concrete on a high-rise site beneath tower cranes",
         brief: "Wide, calm site scene: workers in PPE, structure or cranes, soft light",
       },
     },
@@ -81,8 +81,8 @@ export const pages = {
       title: "Manpower for Gulf employers, recruited in Pakistan",
       lead: "Send us your trades and headcount. We source and test candidates, arrange your interviews and take care of the Pakistani side of the paperwork.",
       image: {
-        src: "",
-        alt: "Site engineer and foreman reviewing drawings beside a building under construction",
+        src: "/images/employers-hero.jpg",
+        alt: "Orange tower crane against a clear blue sky",
         brief: "Supervisor or engineer on a site, professional and calm",
       },
     },
@@ -206,8 +206,8 @@ export const pages = {
       title: "Working abroad, one clear step at a time",
       lead: "Going abroad for work is a big decision. We explain how it works, what employers look for and how to protect yourself.",
       image: {
-        src: "",
-        alt: "Technician in a hard hat smiling on a construction site",
+        src: "/images/job-seekers-hero.jpg",
+        alt: "Construction worker in a blue hard hat and high-visibility vest working on a rooftop",
         brief: "Dignified portrait of a worker in PPE on site, not identifiable as a real placed candidate",
       },
     },
@@ -305,8 +305,8 @@ export const pages = {
       eyebrow: "About us",
       title: "A recruitment agency built on careful work",
       image: {
-        src: "",
-        alt: "Islamabad skyline with the Margalla Hills in the background",
+        src: "/images/about-hero.jpg",
+        alt: "Faisal Mosque in Islamabad at sunset, with the Margalla Hills behind",
         brief: "Islamabad city view, daylight, no people",
       },
     },

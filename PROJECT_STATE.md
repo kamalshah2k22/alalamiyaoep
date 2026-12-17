@@ -14,11 +14,22 @@ Rebuild of the Al Alamiya Overseas Employment Promoters website. Last updated 16
 | 5–10  | Employer and job seeker sections, about, contact (forms and API), privacy, terms, 404, redirects, SEO, Open Graph images | `55cc208`     |
 | 11    | Performance and accessibility pass                                                                                       | `b542397`     |
 | 12    | QA: screenshots in both themes, link check, interaction tests, fixes                                                     | `1f2b293`     |
-| 13    | Documentation: this file, `docs/`, README                                                                                | this commit   |
+| 13    | Documentation: this file, `docs/`, README                                                                                | `1f74bb1`     |
+| 14    | Review deployments, then a design pass: section photos, dark sections, squarer corners                                   | see git log   |
 
 ## Stack
 
 Next.js 16.5 (App Router, Cache Components, Turbopack), React 19, TypeScript (strict), Tailwind CSS v4, zod, Lucide icons, Resend or SMTP for form email. Built for Vercel.
+
+## Design update (December 2026)
+
+After the first deployment the owner asked for a more mature, professional look with real imagery and dark sections:
+
+- **Photos everywhere:** 21 CC0 stock photos (heroes, every service and field, the four destinations, the closing band). Sources are in `public/images/credits.json`, and the plan for replacing them is in `docs/image-plan.md`.
+- **Dark sections:** the home and section heroes, the home process timeline, the employer engagement steps, the job seeker commitments, the About values and the closing call to action. They use an `ink` palette (deep green), applied with `<Section tone="ink">` or `class="dark ink"`, so cards and text inside adapt automatically. Both ink palettes pass the contrast check.
+- **Heroes:** the photo fills the right half of the screen on desktop and fades into the dark panel. On mobile it is a banner above the text.
+- **Cards:** industry cards lead with a photo, destination tiles are photos with the country and cities overlaid, and corners are slightly squarer.
+- **Speed:** mobile Lighthouse performance is about the same as before (88–89 on repeat runs). SEO shows 69 on review deployments only, because review copies are deliberately `noindex`. It returns to 100 on the launched site.
 
 ## Key decisions
 

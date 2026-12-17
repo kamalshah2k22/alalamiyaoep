@@ -20,6 +20,7 @@ export default async function ServicesPage() {
   return (
     <>
       <PageHero
+        variant="band"
         eyebrow={page.hero.eyebrow}
         title={page.hero.title}
         lead={page.hero.lead}
@@ -66,7 +67,7 @@ export default async function ServicesPage() {
                     <ImageSlot
                       image={s.image}
                       sizes="(min-width: 1024px) 460px, 100vw"
-                      className="aspect-[4/3] rounded-3xl"
+                      className="aspect-[4/3] rounded-2xl"
                       variant={i % 3 === 0 ? "contour" : i % 3 === 1 ? "grid" : "lines"}
                     />
                   </div>

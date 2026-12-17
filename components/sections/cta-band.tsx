@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { MessageCircle } from "lucide-react";
 import { getSite } from "@/lib/data";
 import { ButtonLink } from "@/components/ui/button";
@@ -24,10 +25,16 @@ export async function CtaBand({
 
   return (
     <section
-      className="relative overflow-hidden bg-band py-16 text-band-text md:py-24"
+      className="relative isolate overflow-hidden bg-band py-20 text-band-text md:py-28"
       aria-labelledby="cta-band-title"
     >
-      <span aria-hidden="true" className="pattern inset-y-0 end-0 w-2/3 pattern-band-waves text-band-text/[0.05]" />
+      {/* Decorative photograph under a strong overlay; text contrast comes from the overlay. */}
+      <Image src="/images/bands/cta-cranes.jpg" alt="" fill sizes="100vw" className="object-cover" />
+      <div aria-hidden="true" className="absolute inset-0 bg-band/85" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-linear-to-r from-band via-band/70 to-band/30 rtl:bg-linear-to-l"
+      />
       <Container className="relative">
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7" data-reveal suppressHydrationWarning>

@@ -7,7 +7,7 @@ Work through this in order. Nothing here has been done yet: the site has not bee
 - [ ] Every item in `docs/content-needed.md` supplied and entered.
 - [ ] `npm run check:placeholders` reports 0 placeholders.
 - [ ] Legal review of privacy policy, terms, fees wording and disclaimer, with review dates set.
-- [ ] Images supplied with source and licence recorded in `docs/image-plan.md`.
+- [ ] Stock photos reviewed, and the most important ones (About, heroes) replaced with your own. Sources and licences recorded in `public/images/credits.json`.
 - [ ] Owner has read every page on a preview deployment and approved it.
 
 ## 2. Repository

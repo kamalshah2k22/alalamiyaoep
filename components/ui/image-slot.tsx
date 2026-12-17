@@ -14,17 +14,29 @@ export function ImageSlot({
   priority = false,
   className,
   variant = "lines",
+  imageClassName,
 }: {
   image: ImageSlotData;
   sizes: string;
   priority?: boolean;
   className?: string;
   variant?: "lines" | "grid" | "contour";
+  /** Extra classes for the <img>, for example object position or hover zoom. */
+  imageClassName?: string;
 }) {
   if (image.src) {
     return (
       <div className={cx("relative overflow-hidden", className)}>
-        <Image src={image.src} alt={image.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes={sizes}
+          // Next 16: `priority` is deprecated. Above-the-fold images load eagerly at high priority.
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
+          className={cx("object-cover", imageClassName)}
+        />
       </div>
     );
   }

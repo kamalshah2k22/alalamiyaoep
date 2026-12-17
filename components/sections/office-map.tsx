@@ -15,7 +15,7 @@ export function OfficeMap({ site, className }: { site: SiteData; className?: str
   const embed = site.mapEmbedUrl.status === "verified" && site.mapEmbedUrl.value;
 
   return (
-    <div className={cx("overflow-hidden rounded-3xl border border-border bg-surface", className)}>
+    <div className={cx("overflow-hidden rounded-2xl border border-border bg-surface", className)}>
       {embed ? (
         <iframe
           src={site.mapEmbedUrl.value}

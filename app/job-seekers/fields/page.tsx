@@ -23,6 +23,7 @@ export default async function FieldsIndexPage() {
   return (
     <>
       <PageHero
+        variant="band"
         eyebrow={page.hero.eyebrow}
         title={page.hero.title}
         lead={page.hero.lead}

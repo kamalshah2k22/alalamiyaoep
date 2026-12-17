@@ -26,6 +26,11 @@ export const destinations = [
       "A medical examination at an approved centre is part of the process.",
       "Summer temperatures are very high, so site safety rules on heat matter.",
     ],
+    image: {
+      src: "/images/destinations/saudi-arabia.jpg",
+      alt: "View across the rooftops of Riyadh in the evening haze",
+      brief: "City view of a major Saudi city",
+    },
   },
   {
     slug: "uae",
@@ -47,6 +52,11 @@ export const destinations = [
       "Employers often look for maintenance and fit-out experience.",
       "Work permits are tied to a named employer.",
     ],
+    image: {
+      src: "/images/destinations/uae.jpg",
+      alt: "Dubai skyline with the Burj Khalifa rising behind towers on the waterfront",
+      brief: "Dubai or Abu Dhabi skyline",
+    },
   },
   {
     slug: "qatar",
@@ -63,6 +73,11 @@ export const destinations = [
       "Medical and biometric checks are part of the visa process.",
       "Rules on working in summer heat apply to outdoor work.",
     ],
+    image: {
+      src: "/images/destinations/qatar.jpg",
+      alt: "Doha skyline seen across the water of the bay",
+      brief: "Doha skyline",
+    },
   },
   {
     slug: "kuwait",
@@ -80,5 +95,10 @@ export const destinations = [
       "A medical examination is part of the process.",
       "Outdoor work follows national summer working hour rules.",
     ],
+    image: {
+      src: "/images/destinations/kuwait.jpg",
+      alt: "The Kuwait Towers against a clear blue sky",
+      brief: "Kuwait City landmark",
+    },
   },
 ] as const;

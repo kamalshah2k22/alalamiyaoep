@@ -4,6 +4,7 @@ import { getDestinations, getPageContent } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 import { Container, Section } from "@/components/ui/layout";
 import { Ph } from "@/components/ui/placeholder";
+import { ImageSlot } from "@/components/ui/image-slot";
 import { PageHero } from "@/components/sections/page-hero";
 import { DestinationsMap } from "@/components/sections/destinations-map";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -72,12 +73,17 @@ export default async function DestinationsPage() {
                 key={d.slug}
                 id={d.slug}
                 aria-labelledby={`${d.slug}-title`}
-                className="scroll-mt-28 rounded-3xl border border-border bg-surface p-7 md:p-10"
+                className="grid scroll-mt-28 overflow-hidden rounded-xl border border-border bg-surface lg:grid-cols-12"
                 data-reveal
                 suppressHydrationWarning
               >
-                <div className="grid gap-8 lg:grid-cols-12">
-                  <div className="lg:col-span-5">
+                <ImageSlot
+                  image={d.image}
+                  sizes="(min-width: 1024px) 400px, 100vw"
+                  className="aspect-[16/9] lg:col-span-4 lg:aspect-auto lg:min-h-full"
+                />
+                <div className="grid gap-8 p-7 md:p-10 lg:col-span-8">
+                  <div>
                     <h2 id={`${d.slug}-title`} className="text-h2">
                       {d.status === "placeholder" ? (
                         <Ph v={{ value: d.name, status: "placeholder", note: d.note }} />
@@ -92,7 +98,7 @@ export default async function DestinationsPage() {
                     </p>
                     <p className="mt-4 text-muted measure">{d.overview}</p>
                   </div>
-                  <div className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
+                  <div className="grid gap-8 sm:grid-cols-2">
                     <div>
                       <h3 className="text-sm font-semibold tracking-[0.06em] uppercase">{page.sectorsLabel}</h3>
                       <ul className="mt-3 space-y-2">

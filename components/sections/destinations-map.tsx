@@ -19,7 +19,7 @@ export function DestinationsMap({
   return (
     <figure
       className={cx(
-        "relative aspect-[16/11] w-full overflow-hidden rounded-3xl border border-border bg-surface",
+        "relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-border bg-surface",
         className,
       )}
     >

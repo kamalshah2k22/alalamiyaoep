@@ -57,7 +57,7 @@ export default async function EmployersPage() {
         </Container>
       </Section>
 
-      <Section tone="alt" labelledBy="flow-title">
+      <Section tone="ink" labelledBy="flow-title">
         <Container>
           <SectionHeader id="flow-title" eyebrow={page.flow.eyebrow} title={page.flow.title} intro={flow.intro} />
           <PhBlock status={flow.status} note={flow.note}>

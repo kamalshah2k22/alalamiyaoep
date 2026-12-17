@@ -14,7 +14,7 @@ export async function HomeWhyUs() {
           <ArrowLink href="/employers/why-us">{page.why.cta}</ArrowLink>
         </div>
         <PhBlock status={why.status} note={why.note} className="mt-10 md:mt-14">
-          <ol className="grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {why.reasons.map((r, i) => (
               <li
                 key={r.id}

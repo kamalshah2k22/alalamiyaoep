@@ -8,7 +8,7 @@ import { Stepper } from "@/components/ui/stepper";
 export async function ProcessOverview() {
   const [page, process] = await Promise.all([getPageContent("home"), getProcess("overview")]);
   return (
-    <Section labelledBy="process-title">
+    <Section tone="ink" labelledBy="process-title">
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">

@@ -43,8 +43,8 @@ export const fields = [
     metaDescription:
       "Overseas construction jobs for masons, carpenters, steel fixers, plumbers and painters from Pakistan. What employers look for and how to prepare.",
     image: {
-      src: "",
-      alt: "Mason in a hard hat laying concrete blocks on a building site",
+      src: "/images/fields/construction-trades.jpg",
+      alt: "Tradesperson with a hammer and tools on a work belt beside a timber wall",
       brief: "Tradesperson at work on a construction site, full PPE",
     },
   },
@@ -81,8 +81,8 @@ export const fields = [
     metaDescription:
       "Overseas jobs for excavator, bulldozer, grader and crane operators from Pakistan. What employers check and how to prepare your details.",
     image: {
-      src: "",
-      alt: "Operator climbing into the cab of a wheel loader on a construction site",
+      src: "/images/fields/heavy-equipment.jpg",
+      alt: "Tracked excavators working on an earthworks site",
       brief: "Heavy plant with operator, safe working conditions",
     },
   },
@@ -119,8 +119,8 @@ export const fields = [
     metaDescription:
       "Overseas jobs for electricians, welders, pipe fitters and maintenance technicians from Pakistan. Typical requirements and how to prepare.",
     image: {
-      src: "",
-      alt: "Welder in a protective helmet and gloves welding a steel joint",
+      src: "/images/fields/electrical-mechanical.jpg",
+      alt: "Welder in a protective helmet welding a steel frame in a workshop",
       brief: "Welder or electrician at work, full PPE",
     },
   },
@@ -157,8 +157,8 @@ export const fields = [
     metaDescription:
       "Overseas jobs for AC technicians, duct fitters and HVAC maintenance staff from Pakistan. What employers look for and how to prepare.",
     image: {
-      src: "",
-      alt: "Technician checking pressure gauges on an air conditioning unit",
+      src: "/images/fields/ac-hvac.jpg",
+      alt: "Row of outdoor air conditioning units beside a brick building",
       brief: "AC technician working on an outdoor unit",
     },
   },
@@ -193,8 +193,8 @@ export const fields = [
     metaDescription:
       "Overseas jobs for heavy-duty drivers and automotive mechanics from Pakistan. Typical requirements and how to prepare your documents.",
     image: {
-      src: "",
-      alt: "Mechanic in overalls inspecting the engine of a truck in a workshop",
+      src: "/images/fields/drivers-mechanics.jpg",
+      alt: "Mechanic using a torch to inspect a vehicle engine",
       brief: "Fleet workshop or heavy vehicle, worker in PPE",
     },
   },
@@ -229,8 +229,8 @@ export const fields = [
     metaDescription:
       "Overseas jobs for construction labourers, helpers and security guards from Pakistan. What employers expect and how to prepare.",
     image: {
-      src: "",
-      alt: "Site labourers in hard hats and vests moving materials on a construction site",
+      src: "/images/fields/general-labour.jpg",
+      alt: "Construction workers in hard hats fixing steel reinforcement on a large concrete deck",
       brief: "General site work, team in full PPE",
     },
   },

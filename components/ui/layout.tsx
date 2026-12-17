@@ -19,13 +19,15 @@ export function Container({
   );
 }
 
-type Tone = "default" | "alt" | "surface" | "band";
+type Tone = "default" | "alt" | "surface" | "band" | "ink";
 
 const toneClass: Record<Tone, string> = {
   default: "",
   alt: "bg-surface-alt",
   surface: "bg-surface",
   band: "bg-band text-band-text",
+  // Dark section: swaps in the ink palette, so cards and text inside adapt.
+  ink: "dark ink bg-bg text-fg",
 };
 
 export function Section({

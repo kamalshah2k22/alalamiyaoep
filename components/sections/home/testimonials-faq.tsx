@@ -20,7 +20,7 @@ export async function Testimonials() {
         <SectionHeader id="testimonials-title" eyebrow={page.testimonials.eyebrow} title={page.testimonials.title} />
         {items.length === 0 ? (
           <PhBlock status="placeholder" note="Add consented testimonials in content/testimonials.ts">
-            <figure className="max-w-3xl rounded-3xl border border-dashed border-border-strong/60 bg-surface p-8">
+            <figure className="max-w-3xl rounded-2xl border border-dashed border-border-strong/60 bg-surface p-8">
               <Quote className="size-8 text-accent" aria-hidden="true" />
               <blockquote className="mt-4 text-lead text-muted">
                 A client quote will appear here once the client has given written permission to publish it.
@@ -32,7 +32,7 @@ export async function Testimonials() {
           <ul className="grid gap-5 md:grid-cols-2">
             {items.map((t) => (
               <li key={t.name}>
-                <figure className="h-full rounded-3xl border border-border bg-surface p-8">
+                <figure className="h-full rounded-2xl border border-border bg-surface p-8">
                   <Quote className="size-8 text-accent" aria-hidden="true" />
                   <blockquote className="mt-4 text-lead">{t.quote}</blockquote>
                   <figcaption className="mt-4 text-sm text-muted">

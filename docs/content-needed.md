@@ -37,7 +37,7 @@ These affect trust and compliance on every page.
 
 ## Home page
 
-- Hero image (see `docs/image-plan.md`).
+- Photos: temporary CC0 stock photos are in place everywhere. Replace them with your own over time, starting with the heroes (see `docs/image-plan.md`).
 - Testimonials: the section is hidden until real testimonials are supplied, each with the person's written consent to be quoted (`content/testimonials.ts`).
 - Statistics: the site only shows counts it can work out from the content (countries and fields). Add years in business or workers placed only when they can be evidenced.
 
@@ -50,7 +50,7 @@ These affect trust and compliance on every page.
 | Kuwait                 | `content/destinations.ts`               | Confirm you actively recruit for Kuwait, or remove it                  |
 | Destination notes      | `content/destinations.ts`               | Optional: review the sectors and "good to know" notes for each country |
 | Client names and logos | Not shown                               | Only with each client's written permission                             |
-| Service images         | `content/services.ts`                   | See the image plan                                                     |
+| Service photos         | `content/services.ts`                   | Optional: replace stock with your own (see the image plan)             |
 
 ## Job seekers
 
@@ -60,7 +60,7 @@ These affect trust and compliance on every page.
 | Process summary    | `content/process.ts` overviewProcess              | Confirm the six-step summary on the home page        |
 | Field requirements | `content/fields.ts` requirements (all six fields) | Typical requirements employers ask for in each field |
 | Our commitments    | `content/company.ts` jobSeekerCommitments         | Confirm you will keep every commitment listed        |
-| Field images       | `content/fields.ts`                               | See the image plan                                   |
+| Field photos       | `content/fields.ts`                               | Optional: replace stock with your own                |
 
 ## About
 

@@ -18,7 +18,10 @@ export async function Footer() {
   const a = site.address;
 
   return (
-    <footer className="bg-band pb-28 text-band-text md:pb-0" aria-labelledby="footer-heading">
+    <footer
+      className="border-t border-band-text/10 bg-band pb-28 text-band-text md:pb-0"
+      aria-labelledby="footer-heading"
+    >
       <h2 id="footer-heading" className="sr-only">
         Site information
       </h2>

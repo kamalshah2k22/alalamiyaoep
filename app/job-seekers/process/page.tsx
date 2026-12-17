@@ -19,6 +19,7 @@ export default async function ProcessPage() {
   return (
     <>
       <PageHero
+        variant="band"
         eyebrow={page.hero.eyebrow}
         title={page.hero.title}
         lead={

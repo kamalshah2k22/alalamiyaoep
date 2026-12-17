@@ -105,7 +105,7 @@ export default async function FieldPage({ params }: PageProps<"/job-seekers/fiel
                 </PhBlock>
               </section>
 
-              <section aria-labelledby="prep-title" className="rounded-3xl bg-surface-alt p-7 md:p-9">
+              <section aria-labelledby="prep-title" className="rounded-2xl bg-surface-alt p-7 md:p-9">
                 <h2 id="prep-title" className="text-h2">
                   {labels.prepareLabel}
                 </h2>

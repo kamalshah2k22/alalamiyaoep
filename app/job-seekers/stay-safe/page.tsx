@@ -40,7 +40,7 @@ export default async function StaySafePage() {
             <div className="grid gap-6 lg:grid-cols-2">
               <section
                 aria-labelledby="warning-title"
-                className="rounded-3xl border border-danger/25 bg-danger-soft p-7 md:p-9"
+                className="rounded-2xl border border-danger/25 bg-danger-soft p-7 md:p-9"
                 data-reveal
                 suppressHydrationWarning
               >
@@ -59,7 +59,7 @@ export default async function StaySafePage() {
               </section>
               <section
                 aria-labelledby="checks-title"
-                className="rounded-3xl border border-border bg-surface p-7 md:p-9"
+                className="rounded-2xl border border-border bg-surface p-7 md:p-9"
                 data-reveal
                 suppressHydrationWarning
               >
@@ -94,7 +94,7 @@ export default async function StaySafePage() {
               <LicenceBlock className="mt-6" />
             </section>
             <div className="space-y-6 lg:col-span-7">
-              <section aria-labelledby="fees-title" className="rounded-3xl border border-border bg-surface p-7 md:p-9">
+              <section aria-labelledby="fees-title" className="rounded-2xl border border-border bg-surface p-7 md:p-9">
                 <h2 id="fees-title" className="flex flex-wrap items-center gap-3 text-h2">
                   <Receipt className="size-7 shrink-0 text-accent-text" aria-hidden="true" />
                   {fees.heading}
@@ -106,7 +106,7 @@ export default async function StaySafePage() {
               </section>
               <section
                 aria-labelledby="report-title"
-                className="rounded-3xl border border-border bg-surface p-7 md:p-9"
+                className="rounded-2xl border border-border bg-surface p-7 md:p-9"
               >
                 <h2 id="report-title" className="flex items-center gap-3 text-h2">
                   <Megaphone className="size-7 shrink-0 text-primary" aria-hidden="true" />
